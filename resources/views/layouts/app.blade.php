@@ -40,7 +40,7 @@
 
         /* ---------- Sidebar ---------- */
         .sidebar {
-            width: 248px;
+            width: 254px;
             flex-shrink: 0;
             background: var(--charcoal);
             color: #EFE9DD;
@@ -49,32 +49,32 @@
             padding: 28px 20px;
         }
 
-        .sidebar__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+        .sidebar__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
 
         .sidebar__brand-mark {
-            width: 30px; height: 30px; border-radius: 50%;
+            width: 32px; height: 32px; border-radius: 50%;
             border: 2px solid var(--gold);
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Fraunces', serif; color: var(--gold-light); font-size: 14px;
+            font-family: 'Fraunces', serif; color: var(--gold-light); font-size: 15px; font-weight: 700;
         }
 
         .sidebar__brand-text { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; letter-spacing: 0.2px; line-height: 1.15; }
         .sidebar__brand-text span {
-            display: block; font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500;
+            display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500;
             letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-light); margin-top: 2px;
         }
 
-        .sidebar__section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: #7D766A; margin: 8px 4px 10px; }
+        .sidebar__section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: #7D766A; margin: 12px 4px 10px; }
 
         .sidebar__nav a {
             display: flex; align-items: center; gap: 11px;
-            padding: 10px 12px; border-radius: 8px; font-size: 14.5px; font-weight: 500;
+            padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
             color: #C9C2B4; border-left: 3px solid transparent; margin-bottom: 2px;
             transition: background 0.15s ease, color 0.15s ease;
         }
         .sidebar__nav a:hover { background: rgba(255,255,255,0.05); color: #F3EEE2; }
-        .sidebar__nav a.active { background: rgba(184,137,43,0.14); color: var(--gold-light); border-left-color: var(--gold); }
-        .sidebar__nav .icon { width: 18px; text-align: center; font-size: 15px; }
+        .sidebar__nav a.active { background: rgba(184,137,43,0.14); color: var(--gold-light); border-left-color: var(--gold); font-weight: 600; }
+        .sidebar__nav .icon { width: 20px; text-align: center; font-size: 15px; }
 
         .sidebar__foot { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #746D62; }
 
@@ -87,7 +87,7 @@
         }
         .topbar__crumb { font-size: 13px; color: var(--muted); }
         .topbar__crumb b { color: var(--ink); font-weight: 600; }
-        .topbar__user { font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .topbar__user { font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
         .topbar__avatar {
             width: 28px; height: 28px; border-radius: 50%; background: var(--gold-light); color: var(--charcoal);
             display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 600; font-size: 13px;
@@ -99,7 +99,7 @@
         .page__title { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; margin: 0 0 4px; }
         .page__subtitle { font-size: 13.5px; color: var(--muted); margin: 0; }
 
-        /* ---------- Chain-link divider (signature element) ---------- */
+        /* ---------- Chain-link divider ---------- */
         .chain-divider {
             width: 100%; height: 14px; margin: 6px 0 28px;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cg fill='none' stroke='%23B8892B' stroke-width='1.6' opacity='0.55'%3E%3Cellipse cx='9' cy='7' rx='7' ry='5'/%3E%3Cellipse cx='27' cy='7' rx='7' ry='5'/%3E%3C/g%3E%3C/svg%3E");
@@ -175,6 +175,57 @@
             .stat-grid { grid-template-columns: repeat(2, 1fr); }
             .form-grid { grid-template-columns: 1fr; }
         }
+
+        /* Pagination Styling & SVG Constraint */
+        nav svg, svg.w-5, svg.h-5 {
+            width: 16px !important;
+            height: 16px !important;
+            max-width: 16px !important;
+            max-height: 16px !important;
+            display: inline-block !important;
+        }
+
+        .pagination {
+            display: inline-flex !important;
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 6px !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+        }
+        .page-item .page-link, .pagination a, .pagination span {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 36px !important;
+            height: 36px !important;
+            padding: 0 10px !important;
+            border-radius: 8px !important;
+            background: #ffffff !important;
+            border: 1px solid var(--line) !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: var(--ink) !important;
+            text-decoration: none !important;
+            transition: all 0.15s ease !important;
+        }
+        .page-item.active .page-link, .pagination .active span {
+            background: var(--gold) !important;
+            color: #ffffff !important;
+            border-color: var(--gold) !important;
+        }
+        .page-item.disabled .page-link, .pagination .disabled span {
+            color: var(--muted) !important;
+            opacity: 0.5 !important;
+            background: var(--cream) !important;
+            cursor: not-allowed !important;
+        }
+        .page-item:not(.active):not(.disabled) .page-link:hover, .pagination a:hover {
+            border-color: var(--gold) !important;
+            color: var(--gold) !important;
+            background: #FAF7F2 !important;
+        }
     </style>
     @stack('styles')
 </head>
@@ -182,23 +233,35 @@
     <div class="admin-shell">
         <aside class="sidebar">
             <div class="sidebar__brand">
-                <div class="sidebar__brand-mark">V</div>
-                <div class="sidebar__brand-text">
-                    Vàng &amp; Trang Sức
-                    <span>Quản lý cửa hàng</span>
-                </div>
+                <a href="{{ route('welcome') }}" style="display:flex; align-items:center; gap:10px;">
+                    <div class="sidebar__brand-mark">V</div>
+                    <div class="sidebar__brand-text">
+                        Vàng &amp; Trang Sức
+                        <span>Quản trị hệ thống</span>
+                    </div>
+                </a>
             </div>
 
-            <div class="sidebar__section-label">Điều hướng</div>
+            <div class="sidebar__section-label">Quản trị cửa hàng</div>
             <nav class="sidebar__nav">
-                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <span class="icon">◆</span> Trang chủ quản lý
+                <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                    <span class="icon">📊</span> Bảng điều khiển
                 </a>
-                <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
-                    <span class="icon">◇</span> Loại trang sức
+                <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                    <span class="icon">🏷️</span> Loại trang sức
                 </a>
-                <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'active' : '' }}">
-                    <span class="icon">◈</span> Sản phẩm
+                <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
+                    <span class="icon">💍</span> Quản lý sản phẩm
+                </a>
+                <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                    <span class="icon">👥</span> Quản lý người dùng
+                </a>
+            </nav>
+
+            <div class="sidebar__section-label" style="margin-top:16px;">Lối tắt</div>
+            <nav class="sidebar__nav">
+                <a href="{{ route('welcome') }}" target="_blank">
+                    <span class="icon">🛍️</span> Xem cửa hàng (Web) ↗
                 </a>
             </nav>
 
@@ -207,16 +270,37 @@
 
         <div class="main">
             <div class="topbar">
-                <div class="topbar__crumb">Quản lý <b>/ @yield('crumb', 'Trang chủ')</b></div>
+                <div class="topbar__crumb">
+                    Admin <b>/ @yield('crumb', 'Tổng quan')</b>
+                </div>
+                
                 <div class="topbar__user">
-                    <div class="topbar__avatar">A</div>
-                    Admin
+                    @auth
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div class="topbar__avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
+                            <div>
+                                <span style="font-weight:600;">{{ Auth::user()->name }}</span>
+                                <span class="chip" style="font-size:10px; padding:1px 6px; margin-left:4px;">{{ Auth::user()->role === 'admin' ? 'Admin' : 'Khách hàng' }}</span>
+                            </div>
+                        </div>
+
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="margin-left:12px;">
+                            @csrf
+                            <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--danger); border-color:#E8D8D5;">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    @endauth
                 </div>
             </div>
 
             <div class="page">
                 @if (session('success'))
                     <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger">{{ session('error') }}</div>
                 @endif
 
                 @yield('content')

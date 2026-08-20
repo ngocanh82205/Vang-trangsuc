@@ -1,59 +1,44 @@
-@extends('layouts.admin')
-
-@section('title', 'Thêm Danh Mục Mới')
-@section('page_title', 'Thêm Danh Mục Mới')
+@extends('layouts.app')
+@section('title', 'Thêm danh mục mới')
+@section('crumb', 'Admin / Danh mục / Thêm mới')
 
 @section('content')
-<div class="max-w-2xl mx-auto">
-    <div class="mb-6 flex items-center justify-between">
-        <div>
-            <h2 class="text-xl font-bold text-slate-900">Tạo Danh Mục Mới</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Nhập thông tin danh mục thời trang</p>
+<div class="page__header">
+    <div>
+        <h1 class="page__title">Thêm danh mục mới</h1>
+        <p class="page__subtitle">Tạo danh mục cha hoặc danh mục con theo cấu trúc phân cấp</p>
+    </div>
+    <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">← Quay lại</a>
+</div>
+<div class="chain-divider"></div>
+
+<div class="card" style="max-width:650px;">
+    <form action="{{ route('admin.categories.store') }}" method="POST">
+        @csrf
+        <div class="form-grid">
+            <div class="field full">
+                <label>Thuộc danh mục cha (Để trống nếu đây là Danh mục gốc / Cha):</label>
+                <select name="parent_id">
+                    <option value="">-- Là danh mục Gốc (Cha) --</option>
+                    @foreach ($parentCategories as $pCat)
+                        <option value="{{ $pCat->id }}" {{ old('parent_id') == $pCat->id ? 'selected' : '' }}>
+                            👑 {{ $pCat->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('parent_id') <div class="field-error">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="field full">
+                <label>Tên danh mục <span style="color:var(--danger)">*</span></label>
+                <input type="text" name="name" placeholder="VD: Nhẫn tròn ép vỉ, Vòng tay, Vàng tích luỹ..." value="{{ old('name') }}" required>
+                @error('name') <div class="field-error">{{ $message }}</div> @enderror
+            </div>
         </div>
-        <a href="{{ route('admin.categories.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
-        </a>
-    </div>
-
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
-        <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
-            @csrf
-
-            <div>
-                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Tên danh mục <span class="text-rose-500">*</span></label>
-                <input type="text" name="name" id="name" value="{{ old('name') }}" required placeholder="Ví dụ: Áo Sơ Mi, Quần Jeans, Giày Sneaker..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
-            </div>
-
-            <div>
-                <label for="slug" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Đường dẫn thân thiện (Slug)</label>
-                <input type="text" name="slug" id="slug" value="{{ old('slug') }}" placeholder="Tự động tạo nếu để trống (vd: ao-so-mi)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
-            </div>
-
-            <div>
-                <label for="description" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Mô tả ngắn</label>
-                <textarea name="description" id="description" rows="3" placeholder="Mô tả về phong cách và các sản phẩm thuộc danh mục này..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">{{ old('description') }}</textarea>
-            </div>
-
-            <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Ảnh đại diện danh mục</label>
-                <input type="file" name="image" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
-            </div>
-
-            <div class="flex items-center gap-6 pt-2">
-                <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="sr-only peer">
-                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-                    <span class="ml-3 text-xs font-bold text-slate-700">Kích hoạt hiển thị</span>
-                </label>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                <a href="{{ route('admin.categories.index') }}" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition">Hủy bỏ</a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-2">
-                    <i class="fa-solid fa-check"></i> Lưu Danh Mục
-                </button>
-            </div>
-        </form>
-    </div>
+        <div style="margin-top: 24px; display:flex; gap:10px;">
+            <button type="submit" class="btn btn-gold">Lưu danh mục</button>
+            <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">Hủy</a>
+        </div>
+    </form>
 </div>
 @endsection

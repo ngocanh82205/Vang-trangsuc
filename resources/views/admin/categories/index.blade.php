@@ -1,88 +1,79 @@
-@extends('layouts.admin')
-
-@section('title', 'Quản Lý Danh Mục')
-@section('page_title', 'Danh Mục Sản Phẩm')
+@extends('layouts.app')
+@section('title', 'Quản lý Loại trang sức')
+@section('crumb', 'Admin / Loại trang sức')
 
 @section('content')
-<div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h2 class="text-xl font-bold text-slate-900">Danh Sách Danh Mục</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Quản lý các nhóm sản phẩm (Áo, Quần, Giày, Phụ kiện...)</p>
-        </div>
-        <a href="{{ route('admin.categories.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-md shadow-indigo-500/20 transition">
-            <i class="fa-solid fa-plus"></i>
-            <span>Thêm Danh Mục Mới</span>
-        </a>
+<div class="page__header">
+    <div>
+        <h1 class="page__title">Quản lý Phân cấp Danh mục</h1>
+        <p class="page__subtitle">Cấu trúc danh mục cha (Bảng giá vàng, Sản phẩm tích lũy, Trang sức) và các danh mục con</p>
     </div>
+    <a href="{{ route('admin.categories.create') }}" class="btn btn-gold">+ Thêm danh mục mới</a>
+</div>
+<div class="chain-divider"></div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <table class="w-full text-left text-sm text-slate-600">
-            <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-400 font-bold border-b border-slate-100">
+<div class="card">
+    @if ($categories->isEmpty())
+        <div class="empty-state">Chưa có danh mục nào. <a href="{{ route('admin.categories.create') }}" style="color: var(--gold); font-weight:600;">Thêm danh mục đầu tiên</a>.</div>
+    @else
+        <table class="table-elegant">
+            <thead>
                 <tr>
-                    <th class="py-3.5 px-6">Hình ảnh</th>
-                    <th class="py-3.5 px-4">Tên danh mục</th>
-                    <th class="py-3.5 px-4">Slug</th>
-                    <th class="py-3.5 px-4 text-center">Số sản phẩm</th>
-                    <th class="py-3.5 px-4">Trạng thái</th>
-                    <th class="py-3.5 px-6 text-right">Thao tác</th>
+                    <th style="width:60px;">ID</th>
+                    <th>Tên danh mục</th>
+                    <th>Cấp độ (Danh mục cha)</th>
+                    <th>Danh mục con</th>
+                    <th>Số sản phẩm</th>
+                    <th width="200px">Thao tác</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100">
-                @forelse($categories as $category)
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-4 px-6">
-                            <img src="{{ $category->image_url }}" alt="{{ $category->name }}" class="w-12 h-12 rounded-xl object-cover border border-slate-200">
-                        </td>
-                        <td class="py-4 px-4 font-bold text-slate-900">
-                            {{ $category->name }}
-                            @if($category->description)
-                                <p class="text-xs text-slate-400 font-normal line-clamp-1 mt-0.5">{{ $category->description }}</p>
-                            @endif
-                        </td>
-                        <td class="py-4 px-4 text-xs font-mono text-slate-500">
-                            {{ $category->slug }}
-                        </td>
-                        <td class="py-4 px-4 text-center">
-                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                {{ $category->products_count }} sản phẩm
+            <tbody>
+                @foreach ($categories as $category)
+                <tr>
+                    <td class="mono">{{ $category->id }}</td>
+                    <td>
+                        @if(!$category->parent_id)
+                            <b style="font-size:14.5px; color:var(--ink); font-family:'Fraunces',serif;">👑 {{ $category->name }}</b>
+                        @else
+                            <span style="padding-left:14px; color:#423A31; font-weight:600;">↳ {{ $category->name }}</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($category->parent)
+                            <span class="chip" style="background:#FAF2E0; color:#6B4E12; font-size:11px;">
+                                Thuộc: {{ $category->parent->name }}
                             </span>
-                        </td>
-                        <td class="py-4 px-4">
-                            @if($category->is_active)
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Hiển thị
-                                </span>
-                            @else
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Ẩn
-                                </span>
-                            @endif
-                        </td>
-                        <td class="py-4 px-6 text-right">
-                            <div class="flex items-center justify-end gap-2">
-                                <a href="{{ route('admin.categories.edit', $category->id) }}" class="w-8 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition" title="Chỉnh sửa">
-                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
-                                </a>
-                                <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition" title="Xóa">
-                                        <i class="fa-solid fa-trash text-xs"></i>
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="py-8 text-center text-slate-400">
-                            Chưa có danh mục nào. Hãy thêm danh mục đầu tiên!
-                        </td>
-                    </tr>
-                @endforelse
+                        @else
+                            <span class="chip" style="background:var(--charcoal); color:var(--gold-light); font-size:11px;">
+                                ★ Danh mục Gốc (Cha)
+                            </span>
+                        @endif
+                    </td>
+                    <td>
+                        @if($category->children->count() > 0)
+                            <span style="font-size:12px; font-weight:600; color:var(--gold);">
+                                {{ $category->children->count() }} danh mục con
+                            </span>
+                        @else
+                            <span style="color:var(--muted); font-size:11px;">—</span>
+                        @endif
+                    </td>
+                    <td>
+                        <b>{{ $category->products_count ?? $category->products->count() }}</b> món
+                    </td>
+                    <td>
+                        <a class="btn btn-ghost btn-sm" href="{{ route('admin.categories.show', $category->id) }}">Xem</a>
+                        <a class="btn btn-ghost btn-sm" href="{{ route('admin.categories.edit', $category->id) }}">Sửa</a>
+                        <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" style="display:inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger-outline btn-sm" onclick="return confirm('Bạn có chắc muốn xóa danh mục này? Các danh mục con liên quan cũng sẽ bị ảnh hưởng.')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                @endforeach
             </tbody>
         </table>
-    </div>
+    @endif
 </div>
 @endsection

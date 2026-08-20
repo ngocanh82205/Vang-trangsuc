@@ -12,25 +12,37 @@ class StoreDataSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Categories
-        $categories = [
-            'Nhẫn',
-            'Dây chuyền',
-            'Vòng tay',
-            'Bông tai',
-            'Lắc chân',
-            'Mặt dây chuyền',
-        ];
+        // 1. DANH MỤC CHA (Parent Categories)
+        $parentBangGia = Category::create(['name' => 'Bảng giá vàng, bạc', 'parent_id' => null]);
+        $parentTichLuy = Category::create(['name' => 'Sản phẩm tích lũy', 'parent_id' => null]);
+        $parentTrangSuc = Category::create(['name' => 'Trang sức', 'parent_id' => null]);
+        $parentDauTu   = Category::create(['name' => 'Đầu tư tích lũy', 'parent_id' => null]);
+        $parentTinTuc  = Category::create(['name' => 'Tin tức & Kiến thức', 'parent_id' => null]);
 
-        $catMap = [];
-        foreach ($categories as $catName) {
-            $catMap[$catName] = Category::create(['name' => $catName]);
-        }
+        // 2. DANH MỤC CON (Child Categories)
 
-        // 2. Products matching local uploaded images in storage/products/
+        // 2.1 Con thuộc "Trang sức"
+        $catNhan       = Category::create(['name' => 'Nhẫn', 'parent_id' => $parentTrangSuc->id]);
+        $catDayChuyen  = Category::create(['name' => 'Dây chuyền', 'parent_id' => $parentTrangSuc->id]);
+        $catVongTay    = Category::create(['name' => 'Vòng tay', 'parent_id' => $parentTrangSuc->id]);
+        $catBongTai    = Category::create(['name' => 'Bông tai', 'parent_id' => $parentTrangSuc->id]);
+        $catLacChan    = Category::create(['name' => 'Lắc chân', 'parent_id' => $parentTrangSuc->id]);
+        $catMatDay     = Category::create(['name' => 'Mặt dây chuyền', 'parent_id' => $parentTrangSuc->id]);
+
+        // 2.2 Con thuộc "Sản phẩm tích lũy" -> Vàng tích luỹ & Bạc tích luỹ
+        $catVangTichLuy = Category::create(['name' => 'Vàng tích luỹ', 'parent_id' => $parentTichLuy->id]);
+        $catBacTichLuy  = Category::create(['name' => 'Bạc tích lũy', 'parent_id' => $parentTichLuy->id]);
+
+        // Các phân loại chi tiết tích lũy
+        $catNhanTronEpVi = Category::create(['name' => 'Nhẫn tròn ép vỉ Kim Gia Bảo', 'parent_id' => $catVangTichLuy->id]);
+        $catDongVang     = Category::create(['name' => 'Đồng vàng Kim Gia Bảo Hoa Sen', 'parent_id' => $catVangTichLuy->id]);
+        $catTuQuy        = Category::create(['name' => 'Kim Gia Bảo Tứ Quý Thịnh Vượng', 'parent_id' => $catVangTichLuy->id]);
+        $catNganGiaBao   = Category::create(['name' => 'Ngân Gia Bảo Tứ Quý', 'parent_id' => $catBacTichLuy->id]);
+
+        // 3. SẢN PHẨM MẪU (Products)
         $products = [
             [
-                'cat' => 'Nhẫn',
+                'cat_id' => $catNhan->id,
                 'sku' => 'NH0001',
                 'name' => 'Nhẫn vàng 18K đính đá',
                 'material' => 'Vàng 18K',
@@ -52,7 +64,27 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Nhẫn',
+                'cat_id' => $catNhanTronEpVi->id,
+                'sku' => 'TL0001',
+                'name' => 'Nhẫn tròn trơn ép vỉ Kim Gia Bảo 999.9',
+                'material' => 'Vàng 24K',
+                'weight' => 1.000,
+                'gemstone' => null,
+                'description' => 'Vàng tích lũy ép vỉ tiêu chuẩn chất lượng cao, dễ dàng mua bán tích trữ.',
+                'price' => 7850000,
+                'stock' => 50,
+                'image' => 'products/3LAAP44tgVmjqlQam2RTL0x0D1IKtdSNFmy4EeoO.jpg',
+                'sizes' => [
+                    ['size' => '0.5 Chỉ', 'sku' => 'TL0001-05C', 'price' => 3950000, 'stock' => 20],
+                    ['size' => '1.0 Chỉ', 'sku' => 'TL0001-10C', 'price' => 7850000, 'stock' => 20],
+                    ['size' => '2.0 Chỉ', 'sku' => 'TL0001-20C', 'price' => 15700000, 'stock' => 10],
+                ],
+                'gallery' => [
+                    'products/8GZOmJ0YIvwMtLO8iaPRCXlHdZmV4Xd2aZPFxRLc.jpg',
+                ]
+            ],
+            [
+                'cat_id' => $catNhan->id,
                 'sku' => 'NH0002',
                 'name' => 'Nhẫn cưới vàng 24K trơn',
                 'material' => 'Vàng 24K',
@@ -72,7 +104,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Nhẫn',
+                'cat_id' => $catNhan->id,
                 'sku' => 'NH0003',
                 'name' => 'Nhẫn bạc đính đá Ruby',
                 'material' => 'Bạc',
@@ -91,7 +123,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Dây chuyền',
+                'cat_id' => $catDayChuyen->id,
                 'sku' => 'DC0001',
                 'name' => 'Dây chuyền vàng 18K mặt trái tim',
                 'material' => 'Vàng 18K',
@@ -107,11 +139,10 @@ class StoreDataSeeder extends Seeder
                 ],
                 'gallery' => [
                     'products/cXb9FRfz3NGn69QOpLIgkfJ4oJTfd4hjtEiqF8GD.jpg',
-                    'products/NS3e0vED7On1hQP1AZbgqs9q7asGfQAxemluaZ7w.jpg',
                 ]
             ],
             [
-                'cat' => 'Dây chuyền',
+                'cat_id' => $catDayChuyen->id,
                 'sku' => 'DC0002',
                 'name' => 'Dây chuyền vàng 24K truyền thống',
                 'material' => 'Vàng 24K',
@@ -129,7 +160,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Vòng tay',
+                'cat_id' => $catVongTay->id,
                 'sku' => 'VT0001',
                 'name' => 'Vòng tay vàng 18K bản trơn',
                 'material' => 'Vàng 18K',
@@ -149,7 +180,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Vòng tay',
+                'cat_id' => $catVongTay->id,
                 'sku' => 'VT0002',
                 'name' => 'Vòng tay bạch kim cao cấp',
                 'material' => 'Bạch kim',
@@ -167,7 +198,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Bông tai',
+                'cat_id' => $catBongTai->id,
                 'sku' => 'BT0001',
                 'name' => 'Bông tai vàng 14K đính ngọc trai',
                 'material' => 'Vàng 14K',
@@ -183,7 +214,7 @@ class StoreDataSeeder extends Seeder
                 ]
             ],
             [
-                'cat' => 'Bông tai',
+                'cat_id' => $catBongTai->id,
                 'sku' => 'BT0002',
                 'name' => 'Bông tai bạc đính đá CZ',
                 'material' => 'Bạc',
@@ -197,7 +228,7 @@ class StoreDataSeeder extends Seeder
                 'gallery' => []
             ],
             [
-                'cat' => 'Lắc chân',
+                'cat_id' => $catLacChan->id,
                 'sku' => 'LC0001',
                 'name' => 'Lắc chân vàng 10K chuông nhỏ',
                 'material' => 'Vàng 10K',
@@ -211,7 +242,7 @@ class StoreDataSeeder extends Seeder
                 'gallery' => []
             ],
             [
-                'cat' => 'Mặt dây chuyền',
+                'cat_id' => $catMatDay->id,
                 'sku' => 'MD0001',
                 'name' => 'Mặt dây chuyền vàng 18K hình hoa',
                 'material' => 'Vàng 18K',
@@ -229,9 +260,8 @@ class StoreDataSeeder extends Seeder
         ];
 
         foreach ($products as $p) {
-            $cat = $catMap[$p['cat']];
             $product = Product::create([
-                'category_id' => $cat->id,
+                'category_id' => $p['cat_id'],
                 'sku'         => $p['sku'],
                 'name'        => $p['name'],
                 'material'    => $p['material'],
@@ -243,7 +273,6 @@ class StoreDataSeeder extends Seeder
                 'image'       => $p['image'],
             ]);
 
-            // Create Variants if any
             if (!empty($p['sizes'])) {
                 foreach ($p['sizes'] as $sz) {
                     ProductVariant::create([
@@ -256,7 +285,6 @@ class StoreDataSeeder extends Seeder
                 }
             }
 
-            // Create Gallery images if any
             if (!empty($p['gallery'])) {
                 $sort = 1;
                 foreach ($p['gallery'] as $imgUrl) {

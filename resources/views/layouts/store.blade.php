@@ -1,215 +1,609 @@
 <!DOCTYPE html>
-<html lang="vi" class="h-full bg-stone-50">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Vàng Bạc Đá Quý NoAnh') - Trang Sức Cao Cấp</title>
-    <meta name="description" content="Thương hiệu Vàng Bạc Đá Quý NoAnh - Nhẫn cưới, Kim cương, Dây chuyền vàng 18K/24K với đầy đủ kích thước và hình ảnh chi tiết.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>@yield('title', 'Vàng & Trang Sức Cao Cấp') · Cửa Hàng Trực Tuyến</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Cinzel"', 'serif'],
-                    },
-                    colors: {
-                        gold: {
-                            50: '#fbf8ee',
-                            100: '#f6efd5',
-                            200: '#eddcaa',
-                            300: '#e1c374',
-                            400: '#d7ab48',
-                            500: '#c5932c',
-                            600: '#a87522',
-                            700: '#86561e',
-                            800: '#70451e',
-                            900: '#5f3a1d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-cinzel { font-family: 'Cinzel', serif; }
-        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .gold-gradient { background: linear-gradient(135deg, #c5932c 0%, #eddcaa 50%, #a87522 100%); }
+        :root {
+            --ink: #1F1B18;
+            --charcoal: #141210;
+            --gold: #B8892B;
+            --gold-hover: #9E721D;
+            --gold-light: #F4E8CB;
+            --gold-border: #D8BD80;
+            --maroon: #7E1818;
+            --maroon-light: #FBF0EF;
+            --cream: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --muted: #787068;
+            --line: #EAE4D9;
+            --danger: #AE4A3C;
+            --success: #3E7958;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--charcoal);
+            color: var(--gold-light);
+            font-size: 12px;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 137, 43, 0.25);
+        }
+        .top-bar a { color: #fff; font-weight: 600; }
+        .top-bar a:hover { color: var(--gold-light); text-decoration: underline; }
+
+        /* Store Header */
+        .store-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Top Brand Center Banner */
+        .brand-center-bar {
+            border-bottom: 1px solid #F0EAE1;
+            padding: 16px 24px 12px;
+            text-align: center;
+            position: relative;
+        }
+        .brand-crest {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand-crest__line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+        }
+        .brand-crest__name {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--maroon);
+        }
+
+        /* Nav & Search Bar Container */
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Menu Nav */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 16px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #332D28;
+            border-bottom: 2.5px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--maroon);
+            border-bottom-color: var(--maroon);
+        }
+
+        /* Mega Menu Dropdown (Giống ảnh mẫu của bạn) */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 580px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+            padding: 24px 28px;
+            display: none;
+            z-index: 1000;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .nav-item:hover .mega-menu {
+            display: grid;
+        }
+
+        .mega-col__title {
+            font-family: 'Fraunces', serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--maroon);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid #F5EAE8;
+        }
+
+        .mega-col__list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .mega-col__list a {
+            font-size: 13px;
+            color: #4A443D;
+            transition: color 0.15s ease, transform 0.15s ease;
+            display: block;
+        }
+        .mega-col__list a:hover {
+            color: var(--maroon);
+            transform: translateX(4px);
+            font-weight: 600;
+        }
+
+        /* Simple Dropdown for Trang Sức */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            display: none;
+            z-index: 1000;
+        }
+        .nav-item:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 9px 18px;
+            font-size: 13px;
+            color: #423B34;
+            transition: all 0.15s ease;
+        }
+        .dropdown-menu a:hover {
+            background: var(--maroon-light);
+            color: var(--maroon);
+            font-weight: 600;
+        }
+
+        /* Header Right Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #ffffff;
+        }
+        .btn-gold:hover {
+            background: var(--gold-hover);
+        }
+        .btn-maroon {
+            background: var(--maroon);
+            color: #ffffff;
+        }
+        .btn-maroon:hover {
+            background: #661212;
+        }
+        .btn-ghost {
+            background: #ffffff;
+            color: var(--ink);
+            border-color: var(--line);
+        }
+        .btn-ghost:hover {
+            border-color: var(--maroon);
+            color: var(--maroon);
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Main Container */
+        .store-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 24px 60px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Gold Price Table Widget */
+        .price-board {
+            background: #ffffff;
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(184, 137, 43, 0.08);
+        }
+        .price-board__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Footer */
+        .store-footer {
+            background: var(--charcoal);
+            color: #D4CDC3;
+            padding: 48px 24px 24px;
+            margin-top: auto;
+            border-top: 1px solid rgba(184, 137, 43, 0.3);
+        }
+        .store-footer__grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .store-footer h4 {
+            font-family: 'Fraunces', serif;
+            color: #FFFFFF;
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+        .store-footer ul {
+            list-style: none;
+            font-size: 13px;
+            line-height: 2;
+        }
+        .store-footer a:hover {
+            color: var(--gold-light);
+        }
+
+        @media (max-width: 1024px) {
+            .mega-menu { width: 100%; position: static; box-shadow: none; display: none; }
+            .nav-container { flex-wrap: wrap; }
+            .main-nav { overflow-x: auto; width: 100%; }
+        }
+
+        /* Pagination Styling & SVG Constraint */
+        nav svg, svg.w-5, svg.h-5 {
+            width: 16px !important;
+            height: 16px !important;
+            max-width: 16px !important;
+            max-height: 16px !important;
+            display: inline-block !important;
+        }
+
+        .pagination {
+            display: inline-flex !important;
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 6px !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+        }
+        .page-item .page-link, .pagination a, .pagination span {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 38px !important;
+            height: 38px !important;
+            padding: 0 12px !important;
+            border-radius: 8px !important;
+            background: #ffffff !important;
+            border: 1px solid var(--line) !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            color: var(--ink) !important;
+            text-decoration: none !important;
+            transition: all 0.15s ease !important;
+        }
+        .page-item.active .page-link, .pagination .active span {
+            background: var(--maroon) !important;
+            color: #ffffff !important;
+            border-color: var(--maroon) !important;
+        }
+        .page-item.disabled .page-link, .pagination .disabled span {
+            color: var(--muted) !important;
+            opacity: 0.5 !important;
+            background: #FAF8F5 !important;
+            cursor: not-allowed !important;
+        }
+        .page-item:not(.active):not(.disabled) .page-link:hover, .pagination a:hover {
+            border-color: var(--maroon) !important;
+            color: var(--maroon) !important;
+            background: var(--maroon-light) !important;
+        }
     </style>
     @stack('styles')
 </head>
-<body class="min-h-full flex flex-col text-slate-800 antialiased bg-stone-50">
-    
-    <!-- Top notification banner -->
-    <div class="bg-stone-900 text-gold-300 text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-3 border-b border-gold-900/40">
-        <span>💎 <strong>NOANH JEWELRY</strong> - Cam kết 100% vàng chuẩn tuổi, kim cương kiểm định quốc tế GIA / PNJ</span>
-        <span class="hidden md:inline-block text-stone-600">|</span>
-        <a href="{{ route('admin.dashboard') }}" class="hidden md:inline-flex items-center gap-1 text-gold-400 hover:text-white font-semibold underline">
-            <i class="fa-solid fa-lock text-[10px]"></i> Bảng Quản Trị Hệ Thống
-        </a>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div>
+            💎 <b>Vàng Bạc &amp; Trang Sức Cao Cấp</b> • 100% Vàng chuẩn tuổi • Kim Cương Kiểm Định GIA / PNJ • Hotline: <b>1900 6868</b>
+        </div>
+        <div>
+            @auth
+                @if(Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" style="color:var(--gold-light); font-weight:700;">
+                        ⚙️ Bảng Quản Trị Hệ Thống (Admin) →
+                    </a>
+                @endif
+            @endauth
+        </div>
     </div>
 
-    <!-- Main Navigation Header -->
-    <header class="sticky top-0 z-40 w-full glass-nav border-b border-stone-200/80 shadow-sm transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo -->
-                <a href="{{ route('store.index') }}" class="flex items-center gap-3.5 group">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-stone-900 via-gold-700 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-gold-500/20 group-hover:scale-105 transition transform">
-                        <i class="fa-solid fa-gem text-lg text-gold-200"></i>
-                    </div>
-                    <div>
-                        <span class="font-cinzel font-extrabold text-2xl tracking-wider text-stone-900">NOANH<span class="text-gold-600">.</span></span>
-                        <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-gold-700 -mt-1">VÀNG BẠC ĐÁ QUÝ</span>
-                    </div>
+    <!-- Main Navigation Header (Theo đúng phong cách menu phân cấp trong ảnh mẫu) -->
+    <header class="store-header">
+        
+        <!-- Brand Crest Center Banner -->
+        <div class="brand-center-bar">
+            <div class="brand-crest">
+                <div class="brand-crest__line"></div>
+                <a href="{{ route('welcome') }}" class="brand-crest__name">
+                    VÀNG &amp; TRANG SỨC
                 </a>
-
-                <!-- Search bar in center -->
-                <form action="{{ route('store.index') }}" method="GET" class="hidden md:flex flex-1 max-w-md mx-8 relative">
-                    <input 
-                        type="text" 
-                        name="search" 
-                        value="{{ request('search') }}" 
-                        placeholder="Tìm nhẫn kim cương, dây chuyền vàng 18K/24K, lắc tay..." 
-                        class="w-full bg-stone-100/90 border border-stone-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 rounded-full py-2.5 pl-11 pr-4 text-xs transition outline-none"
-                    >
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-                    @if(request('category'))
-                        <input type="hidden" name="category" value="{{ request('category') }}">
-                    @endif
-                </form>
-
-                <!-- Navigation Actions -->
-                <div class="flex items-center gap-3">
-                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 border border-stone-200 transition">
-                        <i class="fa-solid fa-sliders text-gold-600"></i>
-                        <span>Quản trị viên</span>
-                    </a>
-
-                    <!-- Cart button -->
-                    <button onclick="toggleCartModal()" class="relative p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 transition">
-                        <i class="fa-solid fa-bag-shopping text-lg text-stone-800"></i>
-                        <span id="cart-count-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold-600 text-white text-[11px] font-bold flex items-center justify-center shadow">
-                            0
-                        </span>
-                    </button>
-                </div>
+                <div class="brand-crest__line"></div>
             </div>
+        </div>
 
-            <!-- Categories bar -->
-            <div class="flex items-center gap-2 overflow-x-auto py-2.5 border-t border-stone-100 hide-scrollbar text-xs font-semibold">
-                <a href="{{ route('store.index') }}" class="px-3.5 py-1.5 rounded-full whitespace-nowrap transition {{ !request('category') ? 'bg-stone-900 text-gold-200' : 'text-stone-600 hover:bg-stone-200' }}">
-                    <i class="fa-solid fa-sparkles text-[10px] mr-1"></i> Tất cả trang sức
-                </a>
-                @foreach(\App\Models\Category::where('is_active', true)->orderBy('sort_order')->get() as $cat)
-                    <a href="{{ route('store.index', ['category' => $cat->slug]) }}" class="px-3.5 py-1.5 rounded-full whitespace-nowrap transition {{ request('category') == $cat->slug ? 'bg-gold-600 text-white shadow-sm' : 'text-stone-600 hover:bg-stone-200' }}">
-                        {{ $cat->name }}
+        <!-- Navigation Menu Bar with Dropdown & Mega Menus -->
+        <div class="nav-container">
+            <nav class="main-nav">
+                <!-- 1. Bảng giá vàng, bạc -->
+                <div class="nav-item">
+                    <a href="{{ route('welcome') }}#price-board" class="nav-link">
+                        Bảng giá vàng, bạc
                     </a>
-                @endforeach
+                </div>
+
+                <!-- 2. Kim Gia Bảo Gift -->
+                <div class="nav-item">
+                    <a href="{{ route('welcome') }}" class="nav-link">
+                        Quà tặng Vàng Gift
+                    </a>
+                </div>
+
+                <!-- 3. SẢN PHẨM TÍCH LŨY (Mega Menu 2 Cột giống hệt ảnh) -->
+                @php
+                    $catTichLuy = \App\Models\Category::where('name', 'like', '%tích lũy%')->whereNull('parent_id')->first();
+                    $vangTichLuySubs = \App\Models\Category::where('name', 'Vàng tích luỹ')->first();
+                    $bacTichLuySubs  = \App\Models\Category::where('name', 'Bạc tích lũy')->first();
+                @endphp
+                <div class="nav-item">
+                    <a href="{{ $catTichLuy ? route('welcome', ['category_id' => $catTichLuy->id]) : route('welcome') }}" class="nav-link {{ request('category_id') && $catTichLuy && request('category_id') == $catTichLuy->id ? 'active' : '' }}">
+                        Sản phẩm tích lũy ▾
+                    </a>
+                    
+                    <div class="mega-menu">
+                        <!-- Cột VÀNG TÍCH LUỸ -->
+                        <div>
+                            <div class="mega-col__title">VÀNG TÍCH LUỸ</div>
+                            <ul class="mega-col__list">
+                                @if($vangTichLuySubs && $vangTichLuySubs->children->count() > 0)
+                                    @foreach($vangTichLuySubs->children as $c)
+                                        <li><a href="{{ route('welcome', ['category_id' => $c->id]) }}">{{ $c->name }}</a></li>
+                                    @endforeach
+                                @else
+                                    <li><a href="{{ route('welcome') }}">Nhẫn tròn ép vỉ Kim Gia Bảo</a></li>
+                                    <li><a href="{{ route('welcome') }}">Đồng vàng Kim Gia Bảo Hoa Sen</a></li>
+                                    <li><a href="{{ route('welcome') }}">Kim Gia Bảo Tứ Quý Thịnh Vượng</a></li>
+                                    <li><a href="{{ route('welcome') }}">Tiểu Kim Cát Tứ Quý Thịnh Vượng</a></li>
+                                    <li><a href="{{ route('welcome') }}">Tiểu Kim Cát Vàng Son Đất Việt</a></li>
+                                @endif
+                            </ul>
+                        </div>
+
+                        <!-- Cột BẠC TÍCH LŨY -->
+                        <div>
+                            <div class="mega-col__title">BẠC TÍCH LŨY</div>
+                            <ul class="mega-col__list">
+                                @if($bacTichLuySubs && $bacTichLuySubs->children->count() > 0)
+                                    @foreach($bacTichLuySubs->children as $c)
+                                        <li><a href="{{ route('welcome', ['category_id' => $c->id]) }}">{{ $c->name }}</a></li>
+                                    @endforeach
+                                @else
+                                    <li><a href="{{ route('welcome') }}">Ngân Gia Bảo Tứ Quý</a></li>
+                                    <li><a href="{{ route('welcome') }}">Ngân Gia Bảo Đông Sơn</a></li>
+                                @endif
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. TRANG SỨC (Dropdown danh mục con hiện có) -->
+                @php
+                    $catTrangSuc = \App\Models\Category::where('name', 'Trang sức')->whereNull('parent_id')->first();
+                    $trangSucChildren = $catTrangSuc ? $catTrangSuc->children : collect();
+                @endphp
+                <div class="nav-item">
+                    <a href="{{ $catTrangSuc ? route('welcome', ['category_id' => $catTrangSuc->id]) : route('welcome') }}" class="nav-link {{ request('category_id') && $catTrangSuc && request('category_id') == $catTrangSuc->id ? 'active' : '' }}">
+                        Trang sức ▾
+                    </a>
+
+                    <div class="dropdown-menu">
+                        @if($trangSucChildren->count() > 0)
+                            @foreach($trangSucChildren as $subCat)
+                                <a href="{{ route('welcome', ['category_id' => $subCat->id]) }}">
+                                    💎 {{ $subCat->name }} ({{ $subCat->products->count() }})
+                                </a>
+                            @endforeach
+                        @else
+                            <a href="{{ route('welcome') }}">Nhẫn</a>
+                            <a href="{{ route('welcome') }}">Dây chuyền</a>
+                            <a href="{{ route('welcome') }}">Vòng tay</a>
+                            <a href="{{ route('welcome') }}">Bông tai</a>
+                            <a href="{{ route('welcome') }}">Lắc chân</a>
+                            <a href="{{ route('welcome') }}">Mặt dây chuyền</a>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- 5. Đầu tư tích lũy -->
+                <div class="nav-item">
+                    <a href="{{ route('welcome') }}" class="nav-link">
+                        Đầu tư tích lũy
+                    </a>
+                </div>
+
+                <!-- 6. Tin tức & Kiến thức -->
+                <div class="nav-item">
+                    <a href="{{ route('welcome') }}" class="nav-link">
+                        Tin tức &amp; Kiến thức
+                    </a>
+                </div>
+            </nav>
+
+            <!-- User Actions -->
+            <div class="header-actions">
+                @guest
+                    <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Đăng nhập</a>
+                    <a href="{{ route('register') }}" class="btn btn-maroon btn-sm">Đăng ký</a>
+                @else
+                    @if(Auth::user()->role === 'admin')
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-gold btn-sm">
+                            ⚙️ Quản Trị
+                        </a>
+                    @endif
+
+                    <div style="font-size:13px; font-weight:600; padding:6px 12px; background:#FAF7F2; border-radius:8px; border:1px solid var(--line);">
+                        👤 {{ Auth::user()->name }}
+                    </div>
+
+                    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--danger);">
+                            Đăng xuất
+                        </button>
+                    </form>
+                @endguest
             </div>
         </div>
     </header>
 
-    <!-- Page Content -->
-    <main class="flex-1">
+    <!-- Main Page Content -->
+    <main class="store-container">
+        @if (session('success'))
+            <div style="background:#E9F2EC; color:#2E6041; padding:12px 18px; border-radius:8px; font-size:13.5px; margin-bottom:24px; border:1px solid #C4E2CF;">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div style="background:#F9ECE9; color:#98382B; padding:12px 18px; border-radius:8px; font-size:13.5px; margin-bottom:24px; border:1px solid #E8C1BB;">
+                {{ session('error') }}
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-stone-950 text-stone-400 text-sm mt-16 border-t border-stone-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gold-600 flex items-center justify-center text-white font-bold">
-                        <i class="fa-solid fa-gem text-stone-950"></i>
-                    </div>
-                    <div>
-                        <span class="font-cinzel font-bold text-xl text-white">NOANH JEWELRY</span>
-                        <p class="text-[10px] text-gold-400 uppercase tracking-widest">Vàng Bạc & Kim Cương</p>
-                    </div>
-                </div>
-                <p class="text-xs text-stone-400 leading-relaxed">
-                    Trung tâm chế tác và phân phối Vàng Bạc Đá Quý cao cấp. Đầy đủ kích thước size nhẫn, chiều dài dây chuyền, trọng lượng vàng và hình ảnh kiểm định sắc nét.
+    <!-- Store Footer -->
+    <footer class="store-footer">
+        <div class="store-footer__grid">
+            <div>
+                <h4 style="color:var(--gold-light);">VÀNG &amp; TRANG SỨC</h4>
+                <p style="font-size:13px; line-height:1.7; color:#A69E94; margin-bottom:14px;">
+                    Thương hiệu Vàng Bạc Đá Quý &amp; Sản phẩm Vàng tích lũy ép vỉ uy tín hàng đầu. Cam kết 100% vàng chuẩn tuổi, kim cương kiểm định GIA/PNJ.
+                </p>
+                <p style="font-size:13px; color:var(--gold-light);">
+                    📞 Hotline: <b>1900 6868</b> | ✉️ Email: <b>contact@vangtrangsuc.vn</b>
                 </p>
             </div>
 
             <div>
-                <h4 class="text-gold-400 font-bold text-xs uppercase tracking-wider mb-3">Danh Mục Trang Sức</h4>
-                <ul class="space-y-2 text-xs">
-                    @foreach(\App\Models\Category::take(5)->get() as $cat)
-                        <li><a href="{{ route('store.index', ['category' => $cat->slug]) }}" class="hover:text-gold-200 transition">{{ $cat->name }}</a></li>
-                    @endforeach
+                <h4>Sản Phẩm Tích Lũy</h4>
+                <ul>
+                    <li><a href="{{ route('welcome') }}">Vàng tích lũy ép vỉ 999.9</a></li>
+                    <li><a href="{{ route('welcome') }}">Đồng vàng Hoa Sen</a></li>
+                    <li><a href="{{ route('welcome') }}">Kim Gia Bảo Tứ Quý</a></li>
+                    <li><a href="{{ route('welcome') }}">Ngân Gia Bảo (Bạc miếng)</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="text-gold-400 font-bold text-xs uppercase tracking-wider mb-3">Hỗ Trợ & Hướng Dẫn</h4>
-                <ul class="space-y-2 text-xs">
-                    <li><a href="#" class="hover:text-gold-200 transition">💍 Bảng đo size nhẫn & vòng tay</a></li>
-                    <li><a href="#" class="hover:text-gold-200 transition">📜 Giấy kiểm định Kim cương GIA</a></li>
-                    <li><a href="#" class="hover:text-gold-200 transition">🔄 Chính sách thu đổi & bảo hành vàng trọn đời</a></li>
-                    <li><a href="#" class="hover:text-gold-200 transition">🚚 Giao hàng bảo hiểm toàn quốc</a></li>
+                <h4>Trang Sức Cao Cấp</h4>
+                <ul>
+                    <li><a href="{{ route('welcome') }}">Nhẫn kim cương &amp; cưới</a></li>
+                    <li><a href="{{ route('welcome') }}">Dây chuyền vàng 18K/24K</a></li>
+                    <li><a href="{{ route('welcome') }}">Vòng tay &amp; Lắc tay</a></li>
+                    <li><a href="{{ route('welcome') }}">Bông tai &amp; Mặt dây</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="text-gold-400 font-bold text-xs uppercase tracking-wider mb-3">Liên Hệ & Quản Trị</h4>
-                <p class="text-xs text-stone-400 mb-2">📍 Hotline tư vấn vàng: 1900 6868</p>
-                <p class="text-xs text-stone-400 mb-4">✉️ Email: contact@noanhjewelry.vn</p>
-                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gold-600 text-stone-950 font-bold hover:bg-gold-500 transition shadow">
-                    <i class="fa-solid fa-lock"></i> Trang quản trị Admin
+                <h4>Quản Trị Hệ Thống</h4>
+                <p style="font-size:13px; color:#A69E94; margin-bottom:12px;">
+                    Khu vực kiểm kê tồn kho và cập nhật giá vàng.
+                </p>
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-gold btn-sm">
+                    ⚙️ Bảng Quản Trị Admin
                 </a>
             </div>
         </div>
-        <div class="border-t border-stone-900 py-6 text-center text-xs text-stone-600">
-            &copy; {{ date('Y') }} NOANH JEWELRY. Hệ thống quản trị Vàng Bạc Đá Quý trên nền tảng Laravel 13.
+
+        <div style="max-width:1280px; margin:20px auto 0; text-align:center; font-size:12px; color:#7A7268;">
+            © {{ date('Y') }} Vàng &amp; Trang Sức. Toàn bộ bản quyền được bảo hộ.
         </div>
     </footer>
-
-    <!-- Cart Toast / Notification -->
-    <div id="cart-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-stone-900 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-gold-600/30 max-w-sm">
-            <div class="w-10 h-10 rounded-xl bg-gold-500 text-stone-900 flex items-center justify-center text-lg flex-shrink-0 font-bold">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <div>
-                <div class="font-bold text-sm text-gold-300" id="toast-title">Đã thêm vào giỏ hàng!</div>
-                <div class="text-xs text-stone-300" id="toast-desc">Sản phẩm trang sức đã được chọn.</div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        let cartItemsCount = 0;
-        function showCartToast(title, desc) {
-            const toast = document.getElementById('cart-toast');
-            document.getElementById('toast-title').textContent = title || 'Đã thêm vào giỏ hàng!';
-            document.getElementById('toast-desc').textContent = desc || 'Trang sức đã được chọn thành công.';
-            
-            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            cartItemsCount++;
-            document.getElementById('cart-count-badge').textContent = cartItemsCount;
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 3500);
-        }
-
-        function toggleCartModal() {
-            alert('Giỏ hàng trang sức hiện có ' + cartItemsCount + ' món đã chọn.');
-        }
-    </script>
 
     @stack('scripts')
 </body>

@@ -95,6 +95,14 @@
                     <span>Thêm Trang Sức Mới</span>
                 </a>
 
+                <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all {{ request()->routeIs('admin.users.*') ? 'bg-gold-600 text-stone-950 font-bold shadow-lg shadow-gold-600/30' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-users w-5 text-center text-base"></i>
+                        <span>Quản Lý Người Dùng</span>
+                    </div>
+                    <span class="text-xs bg-stone-800 text-gold-300 px-2 py-0.5 rounded-full">{{ \App\Models\User::count() }}</span>
+                </a>
+
                 <div class="pt-4 px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-stone-400">Khách hàng & Giao diện</div>
 
                 <a href="{{ route('store.index') }}" target="_blank" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-gold-300 hover:bg-gold-500/10 transition-all border border-gold-500/20">

@@ -9,51 +9,64 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::all();
-        return view('categories.index', compact('categories'));
+        $categories = Category::with(['parent', 'children'])->withCount('products')->orderByRaw('parent_id IS NULL DESC')->get();
+        return view('admin.categories.index', compact('categories'));
     }
 
     public function create()
     {
-        return view('categories.create');
+        $parentCategories = Category::whereNull('parent_id')->get();
+        return view('admin.categories.create', compact('parentCategories'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name'      => 'required|string|max:255',
+            'parent_id' => 'nullable|exists:categories,id',
         ]);
 
-        Category::create($request->all());
-        return redirect()->route('categories.index')
+        Category::create([
+            'name'      => $request->name,
+            'parent_id' => $request->filled('parent_id') ? $request->parent_id : null,
+        ]);
+
+        return redirect()->route('admin.categories.index')
                           ->with('success', 'Thêm loại trang sức thành công.');
     }
 
     public function show(Category $category)
     {
-        return view('categories.show', compact('category'));
+        $category->load(['parent', 'children', 'products']);
+        return view('admin.categories.show', compact('category'));
     }
 
     public function edit(Category $category)
     {
-        return view('categories.edit', compact('category'));
+        $parentCategories = Category::whereNull('parent_id')->where('id', '!=', $category->id)->get();
+        return view('admin.categories.edit', compact('category', 'parentCategories'));
     }
 
     public function update(Request $request, Category $category)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name'      => 'required|string|max:255',
+            'parent_id' => 'nullable|exists:categories,id',
         ]);
 
-        $category->update($request->all());
-        return redirect()->route('categories.index')
+        $category->update([
+            'name'      => $request->name,
+            'parent_id' => $request->filled('parent_id') ? $request->parent_id : null,
+        ]);
+
+        return redirect()->route('admin.categories.index')
                           ->with('success', 'Cập nhật loại trang sức thành công.');
     }
 
     public function destroy(Category $category)
     {
         $category->delete();
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
                           ->with('success', 'Xóa loại trang sức thành công.');
     }
 }

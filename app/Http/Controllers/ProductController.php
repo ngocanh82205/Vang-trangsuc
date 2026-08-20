@@ -22,39 +22,38 @@ class ProductController extends Controller
             return;
         }
 
-        // Ignore external HTTP URLs
         if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
             return;
         }
 
-        // Clean path to match public disk root (e.g. 'products/filename.jpg')
         $cleanPath = ltrim(str_replace(['/storage/', 'storage/'], '', $path), '/');
 
-        // Delete via Laravel Storage Disk
         if (Storage::disk('public')->exists($cleanPath)) {
             Storage::disk('public')->delete($cleanPath);
         }
 
-        // Direct fallback deletion on disk if file still exists
         $fullPath = storage_path('app/public/' . $cleanPath);
         if (file_exists($fullPath) && is_file($fullPath)) {
             @unlink($fullPath);
         }
     }
 
+    // Danh sách sản phẩm dành cho Admin
     public function index()
     {
         $products = Product::with(['category', 'variants', 'images'])->latest()->get();
-        return view('products.index', compact('products'));
+        return view('admin.products.index', compact('products'));
     }
 
+    // Form thêm sản phẩm (Admin)
     public function create()
     {
-        $categories = Category::all();
+        $categories = Category::with('parent')->get();
         $materials  = $this->materials();
-        return view('products.create', compact('categories', 'materials'));
+        return view('admin.products.create', compact('categories', 'materials'));
     }
 
+    // Xử lý lưu sản phẩm mới (Admin)
     public function store(Request $request)
     {
         $request->validate([
@@ -74,12 +73,10 @@ class ProductController extends Controller
 
         $data = $request->except(['gallery_images', 'variants']);
 
-        // Upload main image
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        // Calculate total stock from variants if variants are added
         if ($request->has('variants') && is_array($request->variants)) {
             $totalVariantStock = 0;
             $hasValidVariant = false;
@@ -96,7 +93,6 @@ class ProductController extends Controller
 
         $product = Product::create($data);
 
-        // Upload and save Multiple Gallery Images
         if ($request->hasFile('gallery_images')) {
             $sort = 0;
             foreach ($request->file('gallery_images') as $file) {
@@ -108,7 +104,6 @@ class ProductController extends Controller
             }
         }
 
-        // Save Size Variants
         if ($request->has('variants') && is_array($request->variants)) {
             foreach ($request->variants as $vData) {
                 if (!empty($vData['size'])) {
@@ -122,24 +117,34 @@ class ProductController extends Controller
             }
         }
 
-        return redirect()->route('products.index')
-                          ->with('success', 'Thêm sản phẩm trang sức thành công (đã lưu size và album ảnh).');
+        return redirect()->route('admin.products.index')
+                          ->with('success', 'Thêm sản phẩm thành công.');
     }
 
+    // Chi tiết sản phẩm (Admin)
     public function show(Product $product)
+    {
+        $product->load(['category', 'variants', 'images']);
+        return view('admin.products.show', compact('product'));
+    }
+
+    // Chi tiết sản phẩm dành cho Khách hàng bình thường (Normal User)
+    public function show_normal(Product $product)
     {
         $product->load(['category', 'variants', 'images']);
         return view('products.show', compact('product'));
     }
 
+    // Form sửa sản phẩm (Admin)
     public function edit(Product $product)
     {
-        $product->load(['category', 'variants', 'images']);
-        $categories = Category::all();
+        $product->load(['category.parent', 'variants', 'images']);
+        $categories = Category::with('parent')->get();
         $materials  = $this->materials();
-        return view('products.edit', compact('product', 'categories', 'materials'));
+        return view('admin.products.edit', compact('product', 'categories', 'materials'));
     }
 
+    // Cập nhật sản phẩm (Admin)
     public function update(Request $request, Product $product)
     {
         $request->validate([
@@ -159,17 +164,16 @@ class ProductController extends Controller
 
         $data = $request->except(['gallery_images', 'delete_gallery_images', 'remove_image', 'variants']);
 
-        // 1. Khi đổi ảnh đại diện mới: XÓA TRIỆT ĐỂ ẢNH CŨ trên ổ đĩa
+        // 1. Khi đổi ảnh đại diện mới: Xóa file ảnh cũ
         if ($request->hasFile('image')) {
             $this->deleteStorageFile($product->image);
             $data['image'] = $request->file('image')->store('products', 'public');
         } elseif ($request->has('remove_image')) {
-            // Người dùng yêu cầu xóa ảnh đại diện
             $this->deleteStorageFile($product->image);
             $data['image'] = null;
         }
 
-        // 2. Xóa các ảnh phụ (Gallery) được tích chọn xóa
+        // 2. Xóa các ảnh phụ được chọn
         if ($request->has('delete_gallery_images') && is_array($request->delete_gallery_images)) {
             $imagesToDelete = ProductImage::where('product_id', $product->id)
                 ->whereIn('id', $request->delete_gallery_images)
@@ -181,7 +185,7 @@ class ProductController extends Controller
             }
         }
 
-        // 3. Tải thêm các ảnh phụ mới
+        // 3. Tải thêm ảnh phụ mới
         if ($request->hasFile('gallery_images')) {
             $currentSort = $product->images()->max('sort_order') ?? 0;
             foreach ($request->file('gallery_images') as $file) {
@@ -193,7 +197,7 @@ class ProductController extends Controller
             }
         }
 
-        // 4. Đồng bộ phân loại Size số & Tồn kho từng size
+        // 4. Đồng bộ Size variants
         $submittedVariantIds = [];
         if ($request->has('variants') && is_array($request->variants)) {
             $totalVariantStock = 0;
@@ -224,29 +228,23 @@ class ProductController extends Controller
             }
         }
 
-        // Xóa các size bị loại bỏ khỏi form
         $product->variants()->whereNotIn('id', $submittedVariantIds)->delete();
-
-        // Cập nhật thông tin sản phẩm
         $product->update($data);
 
-        return redirect()->route('products.index')
-                          ->with('success', 'Cập nhật sản phẩm thành công (đã xóa sạch ảnh cũ và lưu size mới).');
+        return redirect()->route('admin.products.index')
+                          ->with('success', 'Cập nhật sản phẩm thành công.');
     }
 
+    // Xóa sản phẩm (Admin)
     public function destroy(Product $product)
     {
-        // Xóa file ảnh đại diện chính trên ổ đĩa
         $this->deleteStorageFile($product->image);
-
-        // Xóa toàn bộ file ảnh phụ (Gallery) trên ổ đĩa
         foreach ($product->images as $img) {
             $this->deleteStorageFile($img->image_path);
         }
-
         $product->delete();
 
-        return redirect()->route('products.index')
-                          ->with('success', 'Xóa sản phẩm và toàn bộ file ảnh thành công.');
+        return redirect()->route('admin.products.index')
+                          ->with('success', 'Xóa sản phẩm thành công.');
     }
 }

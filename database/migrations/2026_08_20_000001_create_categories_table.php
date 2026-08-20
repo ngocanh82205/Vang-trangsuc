@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('parent_id')->nullable()->constrained('categories')->onDelete('cascade')->comment('Danh mục cha nếu có');
             $table->string('name');
             $table->timestamps();
         });
