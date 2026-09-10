@@ -143,11 +143,12 @@ class CartController extends Controller
             $checkoutItems = $cart;
         }
 
-        $totalAmount = 0;
+        $totalPrice = 0;
         foreach ($checkoutItems as $item) {
-            $totalAmount += $item['price'] * $item['quantity'];
+            $totalPrice += $item['price'] * $item['quantity'];
         }
+        $cart = $checkoutItems;
 
-        return view('cart.checkout', compact('checkoutItems', 'totalAmount'));
+        return view('user.payment.index', compact('cart', 'totalPrice'));
     }
 }
