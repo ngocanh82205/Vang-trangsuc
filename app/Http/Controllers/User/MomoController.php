@@ -7,10 +7,12 @@ use App\Models\Order;
 use App\Models\PaymentTransaction;
 use App\Services\GHNOrderService;
 use App\Services\MomoService;
+use App\Mail\PaymentSuccessMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class MomoController extends Controller
 {
@@ -152,6 +154,7 @@ class MomoController extends Controller
                 'ghn_order_code'  => $response['data']['order_code'],
                 'shipping_status' => 'ready_to_pick',
             ]);
+            $this->sendPaymentSuccessEmail($order);
             return 'created';
         }
 
@@ -161,7 +164,22 @@ class MomoController extends Controller
         ]);
 
         $order->update(['shipping_status' => 'pending']);
+        $this->sendPaymentSuccessEmail($order);
         return 'failed';
+    }
+
+    private function sendPaymentSuccessEmail(Order $order): void
+    {
+        try {
+            $order->load(['user', 'items.product']);
+            $customerEmail = $order->user->email ?? null;
+            if ($customerEmail) {
+                Mail::to($customerEmail)->send(new PaymentSuccessMail($order, 'MoMo'));
+                Log::info("PaymentSuccessMail sent for MoMo order #{$order->id} to {$customerEmail}");
+            }
+        } catch (\Throwable $e) {
+            Log::error("Failed sending PaymentSuccessMail for order #{$order->id}: " . $e->getMessage());
+        }
     }
 
     private function markFailed(array $payload, MomoService $momo): void

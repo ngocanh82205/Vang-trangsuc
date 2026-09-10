@@ -8,10 +8,12 @@ use App\Models\OrderItem;
 use App\Models\PaymentTransaction;
 use App\Services\GHNService;
 use App\Services\GHNOrderService;
+use App\Mail\PaymentSuccessMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
@@ -156,6 +158,8 @@ class OrderController extends Controller
                 'shipping_status' => 'ready_to_pick',
             ]);
 
+            $this->sendOrderSuccessEmail($order, 'COD');
+
             return redirect()->route('user.orders.index')
                 ->with('success', 'Đặt hàng thành công! Mã vận đơn GHN: ' . $ghnOrderResponse['data']['order_code']);
         }
@@ -163,7 +167,23 @@ class OrderController extends Controller
         Log::error('GHN COD Order Failed: ', $ghnOrderResponse ?? []);
         $order->update(['status' => 'cod_ordered']);
 
+        $this->sendOrderSuccessEmail($order, 'COD');
+
         return redirect()->route('user.orders.index')
             ->with('warning', 'Đặt hàng thành công nhưng chưa thể tạo vận đơn GHN tự động.');
+    }
+
+    private function sendOrderSuccessEmail(Order $order, string $method = 'COD'): void
+    {
+        try {
+            $order->load(['user', 'items.product']);
+            $customerEmail = $order->user->email ?? null;
+            if ($customerEmail) {
+                Mail::to($customerEmail)->send(new PaymentSuccessMail($order, $method));
+                Log::info("PaymentSuccessMail sent for {$method} order #{$order->id} to {$customerEmail}");
+            }
+        } catch (\Throwable $e) {
+            Log::error("Failed sending PaymentSuccessMail for order #{$order->id}: " . $e->getMessage());
+        }
     }
 }
