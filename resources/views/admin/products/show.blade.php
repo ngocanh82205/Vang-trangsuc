@@ -10,7 +10,7 @@
     </div>
     <div style="display:flex; gap:8px;">
         <a href="{{ route('admin.products.edit', $product->id) }}" class="btn btn-gold btn-sm">Sửa sản phẩm</a>
-        <a href="{{ route('admin.products.index') }}" class="btn btn-ghost btn-sm">← Quay lại danh sách</a>
+        <a href="{{ route('admin.products.index') }}" class="btn btn-ghost btn-sm">Quay lại danh sách</a>
     </div>
 </div>
 <div class="chain-divider"></div>
@@ -54,7 +54,7 @@
 
     <!-- Product Info Column -->
     <div style="flex:1; min-width:280px;">
-        <div class="field"><label>Loại trang sức</label><p style="margin:0; font-weight:600;">{{ $product->category->name ?? 'N/A' }}</p></div>
+        <div class="field"><label>Danh mục</label><p style="margin:0; font-weight:600;">{{ $product->category->name ?? 'N/A' }}</p></div>
         <div class="field" style="margin-top:14px;"><label>Chất liệu</label><p style="margin:0;"><span class="chip">{{ $product->material }}</span></p></div>
         <div class="field" style="margin-top:14px;"><label>Trọng lượng</label><p style="margin:0; font-weight:600;">{{ $product->weight }} chỉ</p></div>
         <div class="field" style="margin-top:14px;"><label>Đá quý đính kèm</label><p style="margin:0;">{{ $product->gemstone ?? 'Không có' }}</p></div>

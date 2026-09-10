@@ -1,24 +1,19 @@
 @extends('layouts.app')
-@section('title', 'Bảng điều khiển Quản trị (Admin)')
-@section('crumb', 'Admin / Bảng điều khiển')
+@section('title', 'Dashboard')
+@section('crumb', 'Admin / Dashboard')
 
 @section('content')
 <div class="page__header">
     <div>
         <h1 class="page__title">Chào mừng trở lại, {{ Auth::user()->name }}</h1>
-        <p class="page__subtitle">Tổng quan tình hình kinh doanh cửa hàng vàng & trang sức</p>
-    </div>
-    <div style="display:flex; gap:10px;">
-        <a href="{{ route('admin.products.create') }}" class="btn btn-gold">+ Thêm sản phẩm</a>
-        <a href="{{ route('admin.categories.create') }}" class="btn btn-ghost">+ Thêm danh mục</a>
-        <a href="{{ route('admin.users.create') }}" class="btn btn-ghost">+ Thêm người dùng</a>
+        <p class="page__subtitle">Tổng quan tình hình kinh doanh Theia &amp; Co.</p>
     </div>
 </div>
 <div class="chain-divider"></div>
 
 <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
     <div class="stat-card">
-        <div class="stat-card__label">Loại trang sức</div>
+        <div class="stat-card__label">Danh mục</div>
         <div class="stat-card__value">{{ $totalCategories }}</div>
     </div>
     <div class="stat-card">
@@ -42,7 +37,7 @@
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <h2 class="card__title" style="margin:0;">Sản phẩm mới thêm gần đây</h2>
-        <a href="{{ route('admin.products.index') }}" style="font-size:13px; color:var(--gold); font-weight:600;">Xem tất cả sản phẩm →</a>
+        <a href="{{ route('admin.products.index') }}" style="font-size:13px; color:var(--gold); font-weight:600;">Xem tất cả sản phẩm</a>
     </div>
 
     @if ($recentProducts->isEmpty())

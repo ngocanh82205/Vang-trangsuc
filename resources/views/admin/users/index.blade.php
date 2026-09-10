@@ -32,13 +32,13 @@
 <div class="card" style="padding:14px 20px; margin-bottom:20px;">
     <form action="{{ route('admin.users.index') }}" method="GET" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
         <div style="flex:1; min-width:220px;">
-            <input type="text" name="search" placeholder="🔍 Tìm theo tên hoặc email người dùng..." value="{{ request('search') }}" style="width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:6px; font-size:13.5px;">
+            <input type="text" name="search" placeholder="Tìm theo tên hoặc email người dùng..." value="{{ request('search') }}" style="width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:6px; font-size:13.5px;">
         </div>
         <div style="width:180px;">
             <select name="role" style="width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:6px; font-size:13.5px;" onchange="this.form.submit()">
                 <option value="">-- Tất cả vai trò --</option>
-                <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>👑 Quản trị viên (Admin)</option>
-                <option value="customer" {{ request('role') == 'customer' ? 'selected' : '' }}>👤 Khách hàng (Customer)</option>
+                <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Quản trị viên (Admin)</option>
+                <option value="customer" {{ request('role') == 'customer' ? 'selected' : '' }}>Khách hàng (Customer)</option>
             </select>
         </div>
         <button type="submit" class="btn btn-gold btn-sm">Tìm kiếm</button>
@@ -85,11 +85,11 @@
                     <td>
                         @if ($u->role === 'admin')
                             <span class="chip" style="background:#FAF2E0; color:#6B4E12; border:1px solid var(--gold-border);">
-                                👑 Quản trị viên (Admin)
+                                Quản trị viên (Admin)
                             </span>
                         @else
                             <span class="chip" style="background:#EBF5EE; color:#1C5833;">
-                                👤 Khách hàng
+                                Khách hàng
                             </span>
                         @endif
                     </td>

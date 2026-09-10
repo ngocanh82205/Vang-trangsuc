@@ -1,5 +1,5 @@
 @extends('layouts.auth')
-@section('title', 'Đăng Nhập Hệ Thống · Vàng & Trang Sức')
+@section('title', 'Đăng Nhập Hệ Thống · Theia & Co.')
 
 @section('content')
 <div class="auth-card">

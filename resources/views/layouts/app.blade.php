@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Quản lý') · Vàng &amp; Trang Sức</title>
+    <title>@yield('title', 'Admin') · Theia &amp; Co.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -234,9 +234,9 @@
         <aside class="sidebar">
             <div class="sidebar__brand">
                 <a href="{{ route('welcome') }}" style="display:flex; align-items:center; gap:10px;">
-                    <div class="sidebar__brand-mark">V</div>
+                    <div class="sidebar__brand-mark">T</div>
                     <div class="sidebar__brand-text">
-                        Vàng &amp; Trang Sức
+                        Theia &amp; Co.
                         <span>Quản trị hệ thống</span>
                     </div>
                 </a>
@@ -245,23 +245,23 @@
             <div class="sidebar__section-label">Quản trị cửa hàng</div>
             <nav class="sidebar__nav">
                 <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                    <span class="icon">📊</span> Bảng điều khiển
+                    Dashboard
                 </a>
                 <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                    <span class="icon">🏷️</span> Loại trang sức
+                    Danh mục
                 </a>
                 <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
-                    <span class="icon">💍</span> Quản lý sản phẩm
+                    Sản phẩm
                 </a>
                 <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                    <span class="icon">👥</span> Quản lý người dùng
+                    Người dùng
                 </a>
             </nav>
 
             <div class="sidebar__section-label" style="margin-top:16px;">Lối tắt</div>
             <nav class="sidebar__nav">
                 <a href="{{ route('welcome') }}" target="_blank">
-                    <span class="icon">🛍️</span> Xem cửa hàng (Web) ↗
+                    Xem cửa hàng (Web)
                 </a>
             </nav>
 
@@ -271,7 +271,7 @@
         <div class="main">
             <div class="topbar">
                 <div class="topbar__crumb">
-                    Admin <b>/ @yield('crumb', 'Tổng quan')</b>
+                    Admin <b>/ @yield('crumb', 'Dashboard')</b>
                 </div>
                 
                 <div class="topbar__user">

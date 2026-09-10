@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Vàng & Trang Sức Cao Cấp') · Cửa Hàng Trực Tuyến</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Theia & Co. · Trang Sức & Vàng Bạc Cao Cấp')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -378,20 +379,20 @@
     <!-- Top Announcement Bar -->
     <div class="top-bar">
         <div>
-            💎 <b>Vàng Bạc &amp; Trang Sức Cao Cấp</b> • 100% Vàng chuẩn tuổi • Kim Cương Kiểm Định GIA / PNJ • Hotline: <b>1900 6868</b>
+            <b>Theia &amp; Co.</b> • 100% Vàng chuẩn tuổi • Kim Cương Kiểm Định GIA / PNJ • Hotline: <b>1900 6868</b>
         </div>
         <div>
             @auth
                 @if(Auth::user()->role === 'admin')
                     <a href="{{ route('admin.dashboard') }}" style="color:var(--gold-light); font-weight:700;">
-                        ⚙️ Bảng Quản Trị Hệ Thống (Admin) →
+                        Dashboard (Admin)
                     </a>
                 @endif
             @endauth
         </div>
     </div>
 
-    <!-- Main Navigation Header (Theo đúng phong cách menu phân cấp trong ảnh mẫu) -->
+    <!-- Main Navigation Header -->
     <header class="store-header">
         
         <!-- Brand Crest Center Banner -->
@@ -399,7 +400,7 @@
             <div class="brand-crest">
                 <div class="brand-crest__line"></div>
                 <a href="{{ route('welcome') }}" class="brand-crest__name">
-                    VÀNG &amp; TRANG SỨC
+                    THEIA &amp; CO.
                 </a>
                 <div class="brand-crest__line"></div>
             </div>
@@ -415,14 +416,7 @@
                     </a>
                 </div>
 
-                <!-- 2. Kim Gia Bảo Gift -->
-                <div class="nav-item">
-                    <a href="{{ route('welcome') }}" class="nav-link">
-                        Quà tặng Vàng Gift
-                    </a>
-                </div>
-
-                <!-- 3. SẢN PHẨM TÍCH LŨY (Mega Menu 2 Cột giống hệt ảnh) -->
+                <!-- 2. SẢN PHẨM TÍCH LŨY -->
                 @php
                     $catTichLuy = \App\Models\Category::where('name', 'like', '%tích lũy%')->whereNull('parent_id')->first();
                     $vangTichLuySubs = \App\Models\Category::where('name', 'Vàng tích luỹ')->first();
@@ -430,7 +424,7 @@
                 @endphp
                 <div class="nav-item">
                     <a href="{{ $catTichLuy ? route('welcome', ['category_id' => $catTichLuy->id]) : route('welcome') }}" class="nav-link {{ request('category_id') && $catTichLuy && request('category_id') == $catTichLuy->id ? 'active' : '' }}">
-                        Sản phẩm tích lũy ▾
+                        Sản phẩm tích lũy
                     </a>
                     
                     <div class="mega-menu">
@@ -469,21 +463,21 @@
                     </div>
                 </div>
 
-                <!-- 4. TRANG SỨC (Dropdown danh mục con hiện có) -->
+                <!-- 3. TRANG SỨC -->
                 @php
                     $catTrangSuc = \App\Models\Category::where('name', 'Trang sức')->whereNull('parent_id')->first();
                     $trangSucChildren = $catTrangSuc ? $catTrangSuc->children : collect();
                 @endphp
                 <div class="nav-item">
                     <a href="{{ $catTrangSuc ? route('welcome', ['category_id' => $catTrangSuc->id]) : route('welcome') }}" class="nav-link {{ request('category_id') && $catTrangSuc && request('category_id') == $catTrangSuc->id ? 'active' : '' }}">
-                        Trang sức ▾
+                        Trang sức
                     </a>
 
                     <div class="dropdown-menu">
                         @if($trangSucChildren->count() > 0)
                             @foreach($trangSucChildren as $subCat)
                                 <a href="{{ route('welcome', ['category_id' => $subCat->id]) }}">
-                                    💎 {{ $subCat->name }} ({{ $subCat->products->count() }})
+                                    {{ $subCat->name }} ({{ $subCat->products->count() }})
                                 </a>
                             @endforeach
                         @else
@@ -496,44 +490,70 @@
                         @endif
                     </div>
                 </div>
-
-                <!-- 5. Đầu tư tích lũy -->
-                <div class="nav-item">
-                    <a href="{{ route('welcome') }}" class="nav-link">
-                        Đầu tư tích lũy
-                    </a>
-                </div>
-
-                <!-- 6. Tin tức & Kiến thức -->
-                <div class="nav-item">
-                    <a href="{{ route('welcome') }}" class="nav-link">
-                        Tin tức &amp; Kiến thức
-                    </a>
-                </div>
             </nav>
 
-            <!-- User Actions -->
+            <!-- User Actions & Cart -->
             <div class="header-actions">
+                @php
+                    $cartSession = session('cart', []);
+                    $cartTotalQty = array_sum(array_column($cartSession, 'quantity'));
+                @endphp
+                <a href="{{ route('cart.index') }}" class="btn btn-ghost btn-sm" id="cart-header-btn" style="position:relative; font-weight:700; border:1px solid var(--line); background:#fff;">
+                    🛒 Giỏ hàng (<span id="cart-header-count" style="color:var(--gold);">{{ $cartTotalQty }}</span>)
+                </a>
+
                 @guest
                     <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Đăng nhập</a>
                     <a href="{{ route('register') }}" class="btn btn-maroon btn-sm">Đăng ký</a>
                 @else
+                    <a href="{{ route('user.orders.index') }}" class="btn btn-ghost btn-sm" style="font-weight:600;">
+                        📦 Đơn hàng
+                    </a>
+
                     @if(Auth::user()->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="btn btn-gold btn-sm">
-                            ⚙️ Quản Trị
+                            Dashboard
                         </a>
                     @endif
 
-                    <div style="font-size:13px; font-weight:600; padding:6px 12px; background:#FAF7F2; border-radius:8px; border:1px solid var(--line);">
-                        👤 {{ Auth::user()->name }}
-                    </div>
-
-                    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                        @csrf
-                        <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--danger);">
-                            Đăng xuất
+                    <!-- User Account Dropdown -->
+                    <div style="position:relative; display:inline-block;">
+                        <button type="button" id="user-menu-btn" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; padding:6px 12px; background:#FAF7F2; border-radius:8px; border:1px solid var(--line); cursor:pointer; color:var(--ink); font-family:inherit; transition:all 0.15s ease;">
+                            <span style="display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#fff; font-size:11px; font-weight:700;">
+                                {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
+                            </span>
+                            <span>{{ Auth::user()->name }}</span>
+                            <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" style="color:var(--muted); transition:transform 0.2s;" id="user-menu-chevron">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
                         </button>
-                    </form>
+
+                        <div id="user-menu-dropdown" style="display:none; position:absolute; right:0; top:calc(100% + 8px); width:210px; background:#ffffff; border-radius:10px; border:1px solid var(--line); box-shadow:0 10px 25px rgba(0,0,0,0.08); padding:6px 0; z-index:1100;">
+                            <div style="padding:10px 14px; border-bottom:1px solid var(--line);">
+                                <div style="font-size:13px; font-weight:700; color:var(--charcoal);">{{ Auth::user()->name }}</div>
+                                <div style="font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ Auth::user()->email }}</div>
+                            </div>
+
+                            <a href="{{ route('user.orders.index') }}" style="display:flex; align-items:center; gap:8px; padding:9px 14px; font-size:13px; color:var(--charcoal); text-decoration:none; transition:background 0.15s;" onmouseover="this.style.background='#FAF7F2'" onmouseout="this.style.background='transparent'">
+                                <span>📦</span> Đơn hàng của tôi
+                            </a>
+
+                            @if(Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.dashboard') }}" style="display:flex; align-items:center; gap:8px; padding:9px 14px; font-size:13px; color:var(--charcoal); text-decoration:none; transition:background 0.15s;" onmouseover="this.style.background='#FAF7F2'" onmouseout="this.style.background='transparent'">
+                                    <span>⚙️</span> Trang quản trị
+                                </a>
+                            @endif
+
+                            <div style="height:1px; background:var(--line); margin:4px 0;"></div>
+
+                            <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+                                @csrf
+                                <button type="submit" style="width:100%; display:flex; align-items:center; gap:8px; padding:9px 14px; font-size:13px; font-weight:600; color:var(--danger); background:none; border:none; text-align:left; cursor:pointer; font-family:inherit; transition:background 0.15s;" onmouseover="this.style.background='#FDEEEB'" onmouseout="this.style.background='transparent'">
+                                    <span>🚪</span> Đăng xuất
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 @endguest
             </div>
         </div>
@@ -560,12 +580,12 @@
     <footer class="store-footer">
         <div class="store-footer__grid">
             <div>
-                <h4 style="color:var(--gold-light);">VÀNG &amp; TRANG SỨC</h4>
+                <h4 style="color:var(--gold-light);">THEIA &amp; CO.</h4>
                 <p style="font-size:13px; line-height:1.7; color:#A69E94; margin-bottom:14px;">
-                    Thương hiệu Vàng Bạc Đá Quý &amp; Sản phẩm Vàng tích lũy ép vỉ uy tín hàng đầu. Cam kết 100% vàng chuẩn tuổi, kim cương kiểm định GIA/PNJ.
+                    Thương hiệu Vàng Bạc Đá Quý &amp; Trang Sức Thiết Kế Cao Cấp Theia &amp; Co. Cam kết 100% vàng chuẩn tuổi, kim cương kiểm định GIA/PNJ.
                 </p>
                 <p style="font-size:13px; color:var(--gold-light);">
-                    📞 Hotline: <b>1900 6868</b> | ✉️ Email: <b>contact@vangtrangsuc.vn</b>
+                    Hotline: <b>1900 6868</b> | Email: <b>contact@theia.vn</b>
                 </p>
             </div>
 
@@ -595,15 +615,43 @@
                     Khu vực kiểm kê tồn kho và cập nhật giá vàng.
                 </p>
                 <a href="{{ route('admin.dashboard') }}" class="btn btn-gold btn-sm">
-                    ⚙️ Bảng Quản Trị Admin
+                    Dashboard Admin
                 </a>
             </div>
         </div>
 
         <div style="max-width:1280px; margin:20px auto 0; text-align:center; font-size:12px; color:#7A7268;">
-            © {{ date('Y') }} Vàng &amp; Trang Sức. Toàn bộ bản quyền được bảo hộ.
+            © {{ date('Y') }} Theia &amp; Co. Toàn bộ bản quyền được bảo hộ.
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userBtn = document.getElementById('user-menu-btn');
+            const userDropdown = document.getElementById('user-menu-dropdown');
+            const userChevron = document.getElementById('user-menu-chevron');
+
+            if (userBtn && userDropdown) {
+                userBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isOpen = userDropdown.style.display === 'block';
+                    userDropdown.style.display = isOpen ? 'none' : 'block';
+                    if (userChevron) {
+                        userChevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!userDropdown.contains(e.target) && !userBtn.contains(e.target)) {
+                        userDropdown.style.display = 'none';
+                        if (userChevron) {
+                            userChevron.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 
     @stack('scripts')
 </body>

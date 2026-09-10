@@ -19,27 +19,33 @@ class AuthController extends Controller
     // Xử lý đăng ký người dùng
     public function register(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            'password' => 'required|string|min:6|confirmed',
         ]);
 
         try {
             Log::info('Registering user with email: ' . $request->email);
 
-            User::create([
-                'name'     => $request->name,
-                'email'    => $request->email,
-                'password' => Hash::make($request->password),
+            $user = User::create([
+                'name'     => $data['name'],
+                'email'    => $data['email'],
+                'password' => Hash::make($data['password']),
                 'role'     => 'customer',
             ]);
 
-            Log::info('User registered successfully');
-            return redirect()->route('login')->with('success', 'Đăng ký tài khoản thành công! Vui lòng đăng nhập.');
+            // Gửi email xác thực
+            $user->sendEmailVerificationNotification();
+
+            Auth::login($user);
+
+            Log::info('User registered successfully, sent verification email');
+            return redirect()->route('verification.notice')
+                             ->with('success', 'Vui lòng kiểm tra email để xác thực tài khoản.');
         } catch (\Exception $e) {
             Log::error('Registration failed: ' . $e->getMessage());
-            return redirect()->back()->with('error', 'Đăng ký thất bại. Vui lòng thử lại.');
+            return redirect()->back()->withInput()->with('error', 'Đăng ký thất bại: ' . $e->getMessage());
         }
     }
 

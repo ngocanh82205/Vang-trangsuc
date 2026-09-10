@@ -9,7 +9,11 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::with(['parent', 'children'])->withCount('products')->orderByRaw('parent_id IS NULL DESC')->get();
+        $categories = Category::whereNull('parent_id')
+            ->with(['children'])
+            ->withCount(['children', 'products'])
+            ->latest()
+            ->get();
         return view('admin.categories.index', compact('categories'));
     }
 
@@ -32,12 +36,12 @@ class CategoryController extends Controller
         ]);
 
         return redirect()->route('admin.categories.index')
-                          ->with('success', 'Thêm loại trang sức thành công.');
+                          ->with('success', 'Thêm danh mục thành công.');
     }
 
     public function show(Category $category)
     {
-        $category->load(['parent', 'children', 'products']);
+        $category->load(['parent', 'children.products', 'products']);
         return view('admin.categories.show', compact('category'));
     }
 
@@ -60,13 +64,13 @@ class CategoryController extends Controller
         ]);
 
         return redirect()->route('admin.categories.index')
-                          ->with('success', 'Cập nhật loại trang sức thành công.');
+                          ->with('success', 'Cập nhật danh mục thành công.');
     }
 
     public function destroy(Category $category)
     {
         $category->delete();
         return redirect()->route('admin.categories.index')
-                          ->with('success', 'Xóa loại trang sức thành công.');
+                          ->with('success', 'Xóa danh mục thành công.');
     }
 }

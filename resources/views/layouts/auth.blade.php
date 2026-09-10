@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Xác thực tài khoản') · Vàng &amp; Trang Sức</title>
+    <title>@yield('title', 'Xác thực tài khoản') · Theia &amp; Co.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -192,9 +192,9 @@
     <!-- Minimal Header with Clean Logo & Back Link -->
     <div class="auth-header">
         <a href="{{ route('welcome') }}" class="auth-brand">
-            <div class="auth-brand__mark">V</div>
+            <div class="auth-brand__mark">T</div>
             <div class="auth-brand__name">
-                Vàng &amp; Trang Sức
+                Theia &amp; Co.
                 <span>Thương Hiệu Kim Hoàn</span>
             </div>
         </a>
@@ -208,10 +208,10 @@
     <!-- Minimal Bottom Footer (No heavy columns) -->
     <div class="auth-footer">
         <p style="margin-bottom:6px;">
-            <a href="{{ route('welcome') }}">← Quay lại trang chủ cửa hàng</a>
+            <a href="{{ route('welcome') }}">Quay lại trang chủ cửa hàng</a>
         </p>
         <p style="color:#A0988E; font-size:11.5px;">
-            © {{ date('Y') }} Vàng &amp; Trang Sức. Hệ thống quản lý &amp; kinh doanh trực tuyến.
+            © {{ date('Y') }} Theia &amp; Co. Hệ thống quản lý &amp; kinh doanh trực tuyến.
         </p>
     </div>
 

@@ -10,7 +10,7 @@
     </div>
     <div style="display:flex; gap:8px;">
         <a href="{{ route('admin.products.show', $product->id) }}" class="btn btn-ghost">Xem chi tiết</a>
-        <a href="{{ route('admin.products.index') }}" class="btn btn-ghost">← Quay lại</a>
+        <a href="{{ route('admin.products.index') }}" class="btn btn-ghost">Quay lại</a>
     </div>
 </div>
 <div class="chain-divider"></div>
@@ -24,11 +24,11 @@
         <h2 class="card__title">1. Thông tin cơ bản</h2>
         <div class="form-grid">
             <div class="field">
-                <label>Loại trang sức <span style="color:var(--danger)">*</span></label>
+                <label>Danh mục <span style="color:var(--danger)">*</span></label>
                 <select name="category_id">
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" {{ $category->id == $product->category_id ? 'selected' : '' }}>
-                            {{ $category->parent ? $category->parent->name . ' ➔ ' : '👑 ' }}{{ $category->name }}
+                            {{ $category->parent ? $category->parent->name . ' - ' : '' }}{{ $category->name }}
                         </option>
                     @endforeach
                 </select>
@@ -88,9 +88,9 @@
                 <p style="font-size:12.5px; color:var(--muted); margin:4px 0 0;">Quản lý kích thước nhẫn, chiều dài dây chuyền, size vòng tay, hoặc trọng lượng</p>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" onclick="applySizePreset(['Size 9 (15.5mm)', 'Size 10 (15.9mm)', 'Size 11 (16.2mm)', 'Size 12 (16.5mm)'])" class="btn btn-ghost btn-sm">💍 + Size Nhẫn (9-12)</button>
-                <button type="button" onclick="applySizePreset(['Dài 42cm', 'Dài 45cm', 'Dài 50cm'])" class="btn btn-ghost btn-sm">📿 + Dây Chuyền</button>
-                <button type="button" onclick="applySizePreset(['Size 15cm', 'Size 16cm', 'Size 17cm'])" class="btn btn-ghost btn-sm">💫 + Vòng Tay</button>
+                <button type="button" onclick="applySizePreset(['Size 9 (15.5mm)', 'Size 10 (15.9mm)', 'Size 11 (16.2mm)', 'Size 12 (16.5mm)'])" class="btn btn-ghost btn-sm">+ Size Nhẫn (9-12)</button>
+                <button type="button" onclick="applySizePreset(['Dài 42cm', 'Dài 45cm', 'Dài 50cm'])" class="btn btn-ghost btn-sm">+ Dây Chuyền</button>
+                <button type="button" onclick="applySizePreset(['Size 15cm', 'Size 16cm', 'Size 17cm'])" class="btn btn-ghost btn-sm">+ Vòng Tay</button>
             </div>
         </div>
 

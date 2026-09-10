@@ -1,5 +1,5 @@
 @extends('layouts.auth')
-@section('title', 'Đăng Ký Tài Khoản · Vàng & Trang Sức')
+@section('title', 'Đăng Ký Tài Khoản · Theia & Co.')
 
 @section('content')
 <div class="auth-card" style="max-width:500px;">
@@ -15,6 +15,16 @@
     @if (session('error'))
         <div class="alert alert-danger">
             {{ session('error') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul style="margin-left: 18px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
@@ -37,7 +47,7 @@
         </div>
 
         <div class="form-group">
-            <label for="password">Mật khẩu (tối thiểu 8 ký tự) <span style="color:var(--danger)">*</span></label>
+            <label for="password">Mật khẩu (tối thiểu 6 ký tự) <span style="color:var(--danger)">*</span></label>
             <input type="password" name="password" id="password" placeholder="Tạo mật khẩu an toàn" required>
             @error('password')
                 <div class="form-error">{{ $message }}</div>

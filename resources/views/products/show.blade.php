@@ -1,5 +1,5 @@
 @extends('layouts.store')
-@section('title', $product->name . ' - Vàng & Trang Sức')
+@section('title', $product->name . ' · Theia & Co.')
 
 @section('content')
 
@@ -69,14 +69,14 @@
         <!-- Material, Weight & Gemstone Badges -->
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
             <span style="background:#FAF2E0; color:#6B4E12; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; border:1px solid #E5D2A5;">
-                👑 Chất liệu: {{ $product->material }}
+                Chất liệu: {{ $product->material }}
             </span>
             <span style="background:#EDE8DE; color:#3E3831; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;">
-                ⚖️ Trọng lượng: {{ $product->weight }} chỉ
+                Trọng lượng: {{ $product->weight }} chỉ
             </span>
             @if($product->gemstone)
                 <span style="background:#EBF5EE; color:#1C5833; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;">
-                    💎 Đính đá: {{ $product->gemstone }}
+                    Đính đá: {{ $product->gemstone }}
                 </span>
             @endif
         </div>
@@ -105,7 +105,7 @@
                         Chọn Kích Cỡ (Size) &amp; Tình Trạng Tồn Kho:
                     </label>
                     <a href="#" onclick="alert('Hướng dẫn đo size: Quấn sợi chỉ quanh ngón tay hoặc cổ tay, đo chiều dài mm và đối chiếu với bảng size.'); return false;" style="font-size:12px; color:var(--gold); font-weight:600; text-decoration:underline;">
-                        📏 Hướng dẫn đo size
+                        Hướng dẫn đo size
                     </a>
                 </div>
 
@@ -120,11 +120,11 @@
                             </div>
                             @if($v->stock > 0)
                                 <span style="font-size:10.5px; font-weight:700; color:var(--success); background:#E6EFEA; padding:2px 8px; border-radius:4px;">
-                                    ✓ Còn {{ $v->stock }} món
+                                    Còn {{ $v->stock }} món
                                 </span>
                             @else
                                 <span style="font-size:10.5px; font-weight:700; color:var(--danger); background:#F8EBE9; padding:2px 8px; border-radius:4px;">
-                                    ✕ Hết hàng
+                                    Hết hàng
                                 </span>
                             @endif
                         </div>
@@ -135,19 +135,44 @@
             <div style="margin-bottom:20px; font-size:13.5px;">
                 <span style="font-weight:700; color:var(--ink);">Tình trạng:</span>
                 <span style="font-weight:700; color:{{ $product->stock > 0 ? 'var(--success)' : 'var(--danger)' }}; margin-left:6px;">
-                    {{ $product->stock > 0 ? "✓ Còn hàng trong kho ({$product->stock} sản phẩm)" : "✕ Tạm hết hàng" }}
+                    {{ $product->stock > 0 ? "Còn hàng trong kho ({$product->stock} sản phẩm)" : "Tạm hết hàng" }}
                 </span>
             </div>
         @endif
 
-        <!-- Action Buttons -->
-        <div style="margin-top:auto; display:flex; gap:12px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--line);">
-            <button type="button" onclick="alert('Cảm ơn bạn! Chuyên viên tư vấn trang sức sẽ liên hệ hỗ trợ bạn qua hotline 1900 6868.')" class="btn btn-gold" style="flex:1; min-width:180px; justify-content:center; padding:12px 24px; font-size:14.5px;">
-                📞 Đặt Mua &amp; Tư Vấn Ngay
-            </button>
-            <a href="{{ route('welcome') }}" class="btn btn-ghost" style="padding:12px 20px; font-size:14.5px;">
-                ← Xem Thêm Sản Phẩm Khác
-            </a>
+        <!-- Action Buttons / Cart Form -->
+        <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--line);">
+            <form action="{{ route('cart.add', $product->id) }}" method="POST" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                @csrf
+
+                @if($product->variants->count() > 0)
+                    <div style="width:100%; margin-bottom:6px;">
+                        <label style="font-size:13px; font-weight:700; color:var(--ink); display:block; margin-bottom:4px;">
+                            Phân loại kích thước:
+                        </label>
+                        <select name="variant" id="product-variant-select" style="width:100%; padding:10px 14px; border:1px solid var(--gold-border); border-radius:8px; font-size:13.5px; font-weight:600; background:#FAF8F5;">
+                            <option value="Chưa chọn phân loại">-- Chưa chọn phân loại (Sẽ chọn sau) --</option>
+                            @foreach($product->variants as $v)
+                                <option value="{{ $v->size }}" {{ $v->stock <= 0 ? 'disabled' : '' }}>
+                                    {{ $v->size }} {{ $v->price ? ' - ' . number_format($v->price, 0, ',', '.') . ' đ' : '' }} {{ $v->stock > 0 ? "(Còn {$v->stock} món)" : '(Hết hàng)' }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                @endif
+
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <label style="font-size:13px; font-weight:700; color:var(--ink);">Số lượng:</label>
+                    <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock > 0 ? $product->stock : 99 }}" style="width:70px; padding:10px; border:1px solid var(--line); border-radius:8px; font-size:14px; font-weight:700; text-align:center;">
+                </div>
+
+                <button type="submit" class="btn btn-gold" style="flex:1; min-width:180px; justify-content:center; padding:12px 24px; font-size:14.5px; font-weight:700;">
+                    🛒 Thêm vào giỏ hàng
+                </button>
+                <a href="{{ route('welcome') }}" class="btn btn-ghost" style="padding:12px 20px; font-size:14.5px;">
+                    Xem sản phẩm khác
+                </a>
+            </form>
         </div>
     </div>
 </div>

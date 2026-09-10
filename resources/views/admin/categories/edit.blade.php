@@ -8,7 +8,7 @@
         <h1 class="page__title">Sửa danh mục: {{ $category->name }}</h1>
         <p class="page__subtitle">Cập nhật thông tin và phân cấp danh mục</p>
     </div>
-    <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">← Quay lại</a>
+    <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">Quay lại</a>
 </div>
 <div class="chain-divider"></div>
 
@@ -23,7 +23,7 @@
                     <option value="">-- Là danh mục Gốc (Cha) --</option>
                     @foreach ($parentCategories as $pCat)
                         <option value="{{ $pCat->id }}" {{ $category->parent_id == $pCat->id ? 'selected' : '' }}>
-                            👑 {{ $pCat->name }}
+                            {{ $pCat->name }}
                         </option>
                     @endforeach
                 </select>

@@ -13,31 +13,31 @@ class StoreDataSeeder extends Seeder
     public function run(): void
     {
         // 1. DANH MỤC CHA (Parent Categories)
-        $parentBangGia = Category::create(['name' => 'Bảng giá vàng, bạc', 'parent_id' => null]);
-        $parentTichLuy = Category::create(['name' => 'Sản phẩm tích lũy', 'parent_id' => null]);
-        $parentTrangSuc = Category::create(['name' => 'Trang sức', 'parent_id' => null]);
-        $parentDauTu   = Category::create(['name' => 'Đầu tư tích lũy', 'parent_id' => null]);
-        $parentTinTuc  = Category::create(['name' => 'Tin tức & Kiến thức', 'parent_id' => null]);
+        $parentBangGia = Category::firstOrCreate(['name' => 'Bảng giá vàng, bạc'], ['parent_id' => null]);
+        $parentTichLuy = Category::firstOrCreate(['name' => 'Sản phẩm tích lũy'], ['parent_id' => null]);
+        $parentTrangSuc = Category::firstOrCreate(['name' => 'Trang sức'], ['parent_id' => null]);
+        $parentDauTu   = Category::firstOrCreate(['name' => 'Đầu tư tích lũy'], ['parent_id' => null]);
+        $parentTinTuc  = Category::firstOrCreate(['name' => 'Tin tức & Kiến thức'], ['parent_id' => null]);
 
         // 2. DANH MỤC CON (Child Categories)
 
         // 2.1 Con thuộc "Trang sức"
-        $catNhan       = Category::create(['name' => 'Nhẫn', 'parent_id' => $parentTrangSuc->id]);
-        $catDayChuyen  = Category::create(['name' => 'Dây chuyền', 'parent_id' => $parentTrangSuc->id]);
-        $catVongTay    = Category::create(['name' => 'Vòng tay', 'parent_id' => $parentTrangSuc->id]);
-        $catBongTai    = Category::create(['name' => 'Bông tai', 'parent_id' => $parentTrangSuc->id]);
-        $catLacChan    = Category::create(['name' => 'Lắc chân', 'parent_id' => $parentTrangSuc->id]);
-        $catMatDay     = Category::create(['name' => 'Mặt dây chuyền', 'parent_id' => $parentTrangSuc->id]);
+        $catNhan       = Category::firstOrCreate(['name' => 'Nhẫn', 'parent_id' => $parentTrangSuc->id]);
+        $catDayChuyen  = Category::firstOrCreate(['name' => 'Dây chuyền', 'parent_id' => $parentTrangSuc->id]);
+        $catVongTay    = Category::firstOrCreate(['name' => 'Vòng tay', 'parent_id' => $parentTrangSuc->id]);
+        $catBongTai    = Category::firstOrCreate(['name' => 'Bông tai', 'parent_id' => $parentTrangSuc->id]);
+        $catLacChan    = Category::firstOrCreate(['name' => 'Lắc chân', 'parent_id' => $parentTrangSuc->id]);
+        $catMatDay     = Category::firstOrCreate(['name' => 'Mặt dây chuyền', 'parent_id' => $parentTrangSuc->id]);
 
         // 2.2 Con thuộc "Sản phẩm tích lũy" -> Vàng tích luỹ & Bạc tích luỹ
-        $catVangTichLuy = Category::create(['name' => 'Vàng tích luỹ', 'parent_id' => $parentTichLuy->id]);
-        $catBacTichLuy  = Category::create(['name' => 'Bạc tích lũy', 'parent_id' => $parentTichLuy->id]);
+        $catVangTichLuy = Category::firstOrCreate(['name' => 'Vàng tích luỹ', 'parent_id' => $parentTichLuy->id]);
+        $catBacTichLuy  = Category::firstOrCreate(['name' => 'Bạc tích lũy', 'parent_id' => $parentTichLuy->id]);
 
         // Các phân loại chi tiết tích lũy
-        $catNhanTronEpVi = Category::create(['name' => 'Nhẫn tròn ép vỉ Kim Gia Bảo', 'parent_id' => $catVangTichLuy->id]);
-        $catDongVang     = Category::create(['name' => 'Đồng vàng Kim Gia Bảo Hoa Sen', 'parent_id' => $catVangTichLuy->id]);
-        $catTuQuy        = Category::create(['name' => 'Kim Gia Bảo Tứ Quý Thịnh Vượng', 'parent_id' => $catVangTichLuy->id]);
-        $catNganGiaBao   = Category::create(['name' => 'Ngân Gia Bảo Tứ Quý', 'parent_id' => $catBacTichLuy->id]);
+        $catNhanTronEpVi = Category::firstOrCreate(['name' => 'Nhẫn tròn ép vỉ Kim Gia Bảo', 'parent_id' => $catVangTichLuy->id]);
+        $catDongVang     = Category::firstOrCreate(['name' => 'Đồng vàng Kim Gia Bảo Hoa Sen', 'parent_id' => $catVangTichLuy->id]);
+        $catTuQuy        = Category::firstOrCreate(['name' => 'Kim Gia Bảo Tứ Quý Thịnh Vượng', 'parent_id' => $catVangTichLuy->id]);
+        $catNganGiaBao   = Category::firstOrCreate(['name' => 'Ngân Gia Bảo Tứ Quý', 'parent_id' => $catBacTichLuy->id]);
 
         // 3. SẢN PHẨM MẪU (Products)
         $products = [
@@ -260,39 +260,41 @@ class StoreDataSeeder extends Seeder
         ];
 
         foreach ($products as $p) {
-            $product = Product::create([
-                'category_id' => $p['cat_id'],
-                'sku'         => $p['sku'],
-                'name'        => $p['name'],
-                'material'    => $p['material'],
-                'weight'      => $p['weight'],
-                'gemstone'    => $p['gemstone'],
-                'description' => $p['description'],
-                'price'       => $p['price'],
-                'stock'       => $p['stock'],
-                'image'       => $p['image'],
-            ]);
+            $product = Product::updateOrCreate(
+                ['sku' => $p['sku']],
+                [
+                    'category_id' => $p['cat_id'],
+                    'name'        => $p['name'],
+                    'material'    => $p['material'],
+                    'weight'      => $p['weight'],
+                    'gemstone'    => $p['gemstone'],
+                    'description' => $p['description'],
+                    'price'       => $p['price'],
+                    'stock'       => $p['stock'],
+                    'image'       => $p['image'],
+                ]
+            );
 
             if (!empty($p['sizes'])) {
                 foreach ($p['sizes'] as $sz) {
-                    ProductVariant::create([
-                        'product_id' => $product->id,
-                        'size'       => $sz['size'],
-                        'sku'        => $sz['sku'],
-                        'price'      => $sz['price'],
-                        'stock'      => $sz['stock'],
-                    ]);
+                    ProductVariant::updateOrCreate(
+                        ['product_id' => $product->id, 'size' => $sz['size']],
+                        [
+                            'sku'   => $sz['sku'],
+                            'price' => $sz['price'],
+                            'stock' => $sz['stock'],
+                        ]
+                    );
                 }
             }
 
             if (!empty($p['gallery'])) {
                 $sort = 1;
                 foreach ($p['gallery'] as $imgUrl) {
-                    ProductImage::create([
-                        'product_id' => $product->id,
-                        'image_path' => $imgUrl,
-                        'sort_order' => $sort++,
-                    ]);
+                    ProductImage::updateOrCreate(
+                        ['product_id' => $product->id, 'image_path' => $imgUrl],
+                        ['sort_order' => $sort++]
+                    );
                 }
             }
         }

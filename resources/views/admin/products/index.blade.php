@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Quản lý Sản phẩm')
+@section('title', 'Sản phẩm')
 @section('crumb', 'Admin / Sản phẩm')
 
 @section('content')
 <div class="page__header">
     <div>
-        <h1 class="page__title">Quản lý Sản phẩm</h1>
+        <h1 class="page__title">Sản phẩm</h1>
         <p class="page__subtitle">Danh sách toàn bộ trang sức đang kinh doanh trong hệ thống</p>
     </div>
     <a href="{{ route('admin.products.create') }}" class="btn btn-gold">+ Thêm sản phẩm</a>
@@ -22,7 +22,7 @@
                     <th>Ảnh</th>
                     <th>Mã SP</th>
                     <th>Tên sản phẩm</th>
-                    <th>Loại</th>
+                    <th>Danh mục</th>
                     <th>Chất liệu</th>
                     <th>Trọng lượng</th>
                     <th>Phân loại Size</th>
@@ -44,16 +44,13 @@
                             @else
                                 <div class="thumb-empty">—</div>
                             @endif
-                            @if($product->images->count() > 0)
-                                <span style="position:absolute; bottom:-4px; right:-4px; background:var(--charcoal); color:#fff; font-size:9px; font-weight:700; padding:1px 4px; border-radius:4px;">+{{ $product->images->count() }}</span>
-                            @endif
                         </div>
                     </td>
                     <td class="mono">{{ $product->sku }}</td>
                     <td>
                         <a href="{{ route('admin.products.show', $product->id) }}" style="font-weight:600; color:var(--ink);">{{ $product->name }}</a>
                         @if($product->gemstone)
-                            <div style="font-size:11.5px; color:var(--muted);">💎 {{ $product->gemstone }}</div>
+                            <div style="font-size:11.5px; color:var(--muted);">Đính đá: {{ $product->gemstone }}</div>
                         @endif
                     </td>
                     <td>{{ $product->category->name ?? 'N/A' }}</td>
